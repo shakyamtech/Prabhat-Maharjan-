@@ -1,28 +1,35 @@
 /**
  * Prabhat Maharjan - Appointment & Studio Booking System
  * Multi-step session scheduling, URL query auto-selection,
- * date picker, time slots, WhatsApp direct link, and .ics export.
+ * dynamic CMS services & pricing cards, date picker, time slots,
+ * WhatsApp direct link, and .ics export.
  */
 
 class BookingSystem {
   constructor() {
-    this.selectedService = 'Mixing & Mastering';
+    this.selectedService = 'Song Composing & Production';
     this.selectedDate = null;
     this.selectedTimeSlot = '10:00 AM - 01:00 PM';
-    this.selectedPrice = 'From Rs. 3,500 / $35';
+    this.selectedPrice = 'NPR 20,000 / $150';
     this.bookingsKey = 'prabhat_maharjan_client_bookings';
 
     this.init();
   }
 
   init() {
+    this.initServiceSelectors();
     this.initUrlParams();
     this.initWizardNavigation();
-    this.initServiceSelectors();
     this.initDatePicker();
     this.initTimeSlots();
     this.initFormSubmit();
+    this.initHomepageFormSubmit();
     this.renderExistingBookingsBadge();
+
+    // Listen for live CMS services updates from Firestore
+    window.addEventListener('cms:services-updated', () => {
+      this.initServiceSelectors();
+    });
   }
 
   initUrlParams() {
@@ -87,10 +94,62 @@ class BookingSystem {
       if (indicator) indicator.classList.add('active');
     }
 
-    window.scrollTo({ top: targetPanel.offsetTop - 120, behavior: 'smooth' });
+    if (targetPanel) {
+      window.scrollTo({ top: targetPanel.offsetTop - 120, behavior: 'smooth' });
+    }
   }
 
   initServiceSelectors() {
+    const services = (window.cmsStore && window.cmsStore.getServices) ? window.cmsStore.getServices() : [];
+
+    // 1. Homepage Service Grid (#booking-service-cards-grid on index.html)
+    const homeGrid = document.getElementById('booking-service-cards-grid');
+    if (homeGrid && services.length > 0) {
+      homeGrid.innerHTML = services.map((s, idx) => `
+        <div class="service-select-card ${idx === 0 ? 'active' : ''}" data-service="${s.name}" data-rate="${s.rateValue || s.price}">
+          <div class="service-card-header">
+            <span class="service-icon-label">${s.icon || '🎵'}</span>
+            <span class="service-rate-badge">${s.price || 'Custom'}</span>
+          </div>
+          <div class="service-name">${s.name}</div>
+          <div class="service-desc-snippet">${s.description || ''}</div>
+        </div>
+      `).join('');
+    }
+
+    const homeCards = document.querySelectorAll('.service-select-card');
+    if (homeCards.length > 0) {
+      homeCards.forEach(card => {
+        card.addEventListener('click', () => {
+          homeCards.forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          this.selectedService = card.dataset.service || card.querySelector('.service-name')?.textContent.trim();
+          this.selectedPrice = card.dataset.rate || card.querySelector('.service-rate-badge')?.textContent.trim() || 'Custom Quote';
+        });
+      });
+      const activeCard = document.querySelector('.service-select-card.active') || homeCards[0];
+      if (activeCard) {
+        this.selectedService = activeCard.dataset.service || activeCard.querySelector('.service-name')?.textContent.trim();
+        this.selectedPrice = activeCard.dataset.rate || activeCard.querySelector('.service-rate-badge')?.textContent.trim() || 'Custom Quote';
+      }
+    }
+
+    // 2. Wizard Service Grid on booking.html (#wizard-service-cards-grid)
+    const wizardGrid = document.getElementById('wizard-service-cards-grid');
+    if (wizardGrid && services.length > 0) {
+      wizardGrid.innerHTML = services.map((s, idx) => `
+        <label class="service-card ${idx === 0 ? 'active' : ''}">
+          <input type="radio" name="service" value="${s.id}" ${idx === 0 ? 'checked' : ''}>
+          <div class="service-card-body">
+            <span class="service-icon">${s.icon || '🎵'}</span>
+            <h4>${s.name}</h4>
+            <p>${s.description || ''}</p>
+            <span class="service-fee">${s.rateValue || s.price}</span>
+          </div>
+        </label>
+      `).join('');
+    }
+
     const serviceRadios = document.querySelectorAll('input[name="service"]');
     serviceRadios.forEach(radio => {
       radio.addEventListener('change', () => {
@@ -99,7 +158,9 @@ class BookingSystem {
         if (card) {
           card.classList.add('active');
           const title = card.querySelector('h4');
+          const fee = card.querySelector('.service-fee');
           if (title) this.selectedService = title.textContent.trim();
+          if (fee) this.selectedPrice = fee.textContent.trim();
         }
       });
     });
@@ -138,8 +199,18 @@ class BookingSystem {
         }
       });
     });
+
+    const slotBtns = document.querySelectorAll('.slot-btn');
+    slotBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        slotBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.selectedTimeSlot = btn.dataset.slot || btn.textContent.trim();
+      });
+    });
   }
 
+  // Booking submit on booking.html
   initFormSubmit() {
     const form = document.getElementById('booking-form');
     if (!form) return;
@@ -165,6 +236,7 @@ class BookingSystem {
         phone: phone,
         email: email,
         service: this.selectedService,
+        rateEstimate: this.selectedPrice,
         date: this.selectedDate,
         timeSlot: this.selectedTimeSlot,
         location: location,
@@ -177,6 +249,103 @@ class BookingSystem {
       this.renderConfirmation(bookingData);
       this.goToStep(4);
     });
+  }
+
+  // Booking submit on index.html
+  initHomepageFormSubmit() {
+    const form = document.getElementById('studio-booking-form');
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nameInput = document.getElementById('client-name');
+      const phoneInput = document.getElementById('client-phone');
+      const emailInput = document.getElementById('client-email');
+      const refInput = document.getElementById('client-ref-link');
+      const notesInput = document.getElementById('client-notes');
+      const dateInput = document.getElementById('booking-date');
+
+      const name = nameInput ? nameInput.value.trim() : '';
+      const phone = phoneInput ? phoneInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+      const refLink = refInput ? refInput.value.trim() : '';
+      const notes = notesInput ? notesInput.value.trim() : '';
+      const dateVal = (dateInput && dateInput.value) ? dateInput.value : this.selectedDate;
+
+      if (!name || !phone) {
+        alert('Please provide your Full Name and Phone/WhatsApp Number.');
+        return;
+      }
+
+      const bookingId = 'PM-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const bookingData = {
+        id: bookingId,
+        clientName: name,
+        phone: phone,
+        email: email,
+        service: this.selectedService,
+        rateEstimate: this.selectedPrice,
+        date: dateVal,
+        timeSlot: this.selectedTimeSlot,
+        location: 'In-Person Studio (Patan)',
+        refLink: refLink,
+        notes: notes,
+        timestamp: new Date().toISOString(),
+        status: 'Confirmed'
+      };
+
+      this.saveBooking(bookingData);
+      this.showHomepageModal(bookingData);
+    });
+  }
+
+  showHomepageModal(data) {
+    const modal = document.getElementById('booking-modal');
+    if (!modal) return;
+
+    const idEl = document.getElementById('modal-booking-id');
+    const nameEl = document.getElementById('modal-client-name');
+    const serviceEl = document.getElementById('modal-service-name');
+    const dateEl = document.getElementById('modal-session-date');
+    const rateEl = document.getElementById('modal-rate-estimate');
+    const waLink = document.getElementById('modal-whatsapp-link');
+    const icsBtn = document.getElementById('modal-download-ics');
+    const closeBtn = document.getElementById('close-booking-modal');
+
+    if (idEl) idEl.textContent = data.id;
+    if (nameEl) nameEl.textContent = data.clientName;
+    if (serviceEl) serviceEl.textContent = data.service;
+    if (dateEl) dateEl.textContent = `${this.formatDate(data.date)} (${data.timeSlot})`;
+    if (rateEl) rateEl.textContent = data.rateEstimate || this.selectedPrice;
+
+    const s = (window.cmsStore && window.cmsStore.getSettings) ? window.cmsStore.getSettings() : {};
+    const waNumber = (s.whatsappNumber || '9779840515079').replace(/[\s\-\+]/g, '');
+    const waText = encodeURIComponent(
+      `Namaste Prabhat ji! 🎵\n\nI have scheduled an appointment on your official website:\n- Reference ID: ${data.id}\n- Name: ${data.clientName}\n- Service: ${data.service}\n- Date & Slot: ${this.formatDate(data.date)} (${data.timeSlot})\n- Estimated Fee: ${data.rateEstimate}\n- Contact: ${data.phone}${data.email ? ' / ' + data.email : ''}\n${data.notes ? '- Project Notes: ' + data.notes + '\n' : ''}${data.refLink ? '- Reference Link: ' + data.refLink + '\n' : ''}\nLooking forward to collaborating with you!`
+    );
+
+    if (waLink) {
+      waLink.href = `https://wa.me/${waNumber}?text=${waText}`;
+      waLink.target = '_blank';
+    }
+
+    if (icsBtn) {
+      icsBtn.onclick = () => this.generateIcsFile(data);
+    }
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    const closeModal = () => {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+
+    if (closeBtn) closeBtn.onclick = closeModal;
+    modal.onclick = (e) => {
+      if (e.target === modal) closeModal();
+    };
   }
 
   renderConfirmation(data) {
@@ -197,13 +366,13 @@ class BookingSystem {
 
     // Direct WhatsApp Link
     const waText = encodeURIComponent(
-      `Namaste Prabhat ji! 🎵\n\nI have scheduled an appointment on your official website:\n- Reference ID: ${data.id}\n- Name: ${data.clientName}\n- Service: ${data.service}\n- Date & Slot: ${this.formatDate(data.date)} (${data.timeSlot})\n- Format: ${data.location}\n- Contact: ${data.phone} / ${data.email}\n${data.notes ? '- Project Notes: ' + data.notes + '\n' : ''}\nLooking forward to collaborating with you!`
+      `Namaste Prabhat ji! 🎵\n\nI have scheduled an appointment on your official website:\n- Reference ID: ${data.id}\n- Name: ${data.clientName}\n- Service: ${data.service}\n- Date & Slot: ${this.formatDate(data.date)} (${data.timeSlot})\n- Estimated Fee: ${data.rateEstimate || ''}\n- Format: ${data.location}\n- Contact: ${data.phone} / ${data.email}\n${data.notes ? '- Project Notes: ' + data.notes + '\n' : ''}\nLooking forward to collaborating with you!`
     );
 
     const waNumber = (window.cmsStore && window.cmsStore.getSettings) ? window.cmsStore.getSettings().whatsappNumber : '9779840515079';
     const waBtn = document.getElementById('btn-whatsapp-direct');
     if (waBtn) {
-      waBtn.href = `https://wa.me/${waNumber}?text=${waText}`;
+      waBtn.href = `https://wa.me/${waNumber.replace(/[\s\-\+]/g, '')}?text=${waText}`;
     }
 
     // Calendar .ics export

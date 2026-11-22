@@ -836,6 +836,11 @@
             <span class="nav-text">Photo Gallery</span>
           </button>
 
+          <button class="sidebar-nav-item" data-tab="tab-services">
+            <span class="nav-icon">🏷️</span>
+            <span class="nav-text">Services & Pricing</span>
+          </button>
+
           <button class="sidebar-nav-item" data-tab="tab-settings">
             <span class="nav-icon">⚙️</span>
             <span class="nav-text">Studio Settings</span>
@@ -925,6 +930,14 @@
               <div>
                 <div class="kpi-val" id="kpi-gallery-count">0</div>
                 <div class="kpi-label">Gallery Showcase Photos</div>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background: rgba(236, 72, 153, 0.15); color: #f472b6;">🏷️</div>
+              <div>
+                <div class="kpi-val" id="kpi-services-count">0</div>
+                <div class="kpi-label">Services & Pricing Cards</div>
               </div>
             </div>
           </section>
@@ -1039,7 +1052,26 @@
           </section>
 
           <!-- ==================================================================
-               TAB 5: STUDIO SETTINGS
+               TAB 5: SERVICES & PRICING CARDS
+               ================================================================== -->
+          <section id="tab-services" class="cms-pane">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Studio Services & Pricing Cards</h2>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin: 0;">Customize the service titles, rates, icons, and descriptions shown in the booking wizard.</p>
+              </div>
+              <button id="btn-add-service-modal" class="btn btn-primary btn-sm">
+                <span>+ Add Service Card</span>
+              </button>
+            </div>
+
+            <div class="items-grid" id="services-items-grid">
+              <!-- Dynamically populated -->
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               TAB 6: STUDIO SETTINGS
                ================================================================== -->
           <section id="tab-settings" class="cms-pane">
             <div class="panel-header">
@@ -1366,6 +1398,52 @@
     </div>
   </div>
 
+  <!-- Modal: Add/Edit Service -->
+  <div class="modal-overlay" id="modal-service">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 id="modal-service-title" style="color: #fff; font-size: 1.2rem; margin: 0;">Add Service Card</h3>
+        <button type="button" class="btn-close-modal" style="background: none; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer;">&times;</button>
+      </div>
+
+      <form id="form-service">
+        <input type="hidden" id="service-id">
+        
+        <div style="display: grid; grid-template-columns: 84px 1fr; gap: 12px;">
+          <div class="form-group">
+            <label for="service-icon">Icon / Emoji</label>
+            <input type="text" id="service-icon" class="form-control" placeholder="🎼" required style="font-size: 1.3rem; text-align: center;">
+          </div>
+          <div class="form-group">
+            <label for="service-name">Service Title</label>
+            <input type="text" id="service-name" class="form-control" placeholder="e.g. Song Composing & Production" required>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label for="service-price">Badge Price</label>
+            <input type="text" id="service-price" class="form-control" placeholder="e.g. NPR 20,000 or Custom" required>
+          </div>
+          <div class="form-group">
+            <label for="service-rate">Rate / Quote Detail</label>
+            <input type="text" id="service-rate" class="form-control" placeholder="e.g. NPR 20,000 / $150 or Custom Quote" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="service-desc">Description Snippet</label>
+          <textarea id="service-desc" class="form-control" rows="3" placeholder="Full arrangement, acoustic instruments, beats, chord composition & tracking..." required></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+          <button type="button" class="btn btn-secondary btn-close-modal">Cancel</button>
+          <button type="submit" id="btn-save-service" class="btn btn-primary">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="admin-toast">
     <span id="toast-icon">✓</span>
@@ -1373,10 +1451,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/firebase-config.js?v=20261122b"></script>
-  <script src="js/firebase-upload.js?v=20261122b"></script>
-  <script src="js/firebase-db.js?v=20261122b"></script>
-  <script src="js/cms-store.js?v=20261122b"></script>
-  <script src="js/admin.js?v=20261122b"></script>
+  <script src="js/firebase-config.js?v=20261122c"></script>
+  <script src="js/firebase-upload.js?v=20261122c"></script>
+  <script src="js/firebase-db.js?v=20261122c"></script>
+  <script src="js/cms-store.js?v=20261122c"></script>
+  <script src="js/admin.js?v=20261122c"></script>
 </body>
 </html>

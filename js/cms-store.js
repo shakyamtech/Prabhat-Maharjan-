@@ -8,9 +8,61 @@ const CMS_STORAGE_KEYS = {
   SHOWS: 'prabhat_cms_shows',
   TRACKS: 'prabhat_cms_tracks',
   GALLERY: 'prabhat_cms_gallery',
+  SERVICES: 'prabhat_cms_services',
   SETTINGS: 'prabhat_cms_settings',
   AUTH: 'prabhat_cms_auth_session'
 };
+
+const DEFAULT_SERVICES = [
+  {
+    id: 'srv-1',
+    icon: '🎼',
+    name: 'Song Composing & Production',
+    price: 'NPR 20,000',
+    rateValue: 'NPR 20,000 / $150',
+    description: 'Full arrangement, acoustic instruments, beats, chord composition & tracking.'
+  },
+  {
+    id: 'srv-2',
+    icon: '🎛️',
+    name: 'Mixing & Mastering Suite',
+    price: 'NPR 12,000',
+    rateValue: 'NPR 12,000 / $90',
+    description: 'Stem mixing, analog warmth, vocal tuning, commercial streaming master.'
+  },
+  {
+    id: 'srv-3',
+    icon: '🎸',
+    name: 'Instrument Session Playing',
+    price: 'NPR 8,000',
+    rateValue: 'NPR 8,000 / $60',
+    description: 'Studio tracking for acoustic guitar fingerstyle, piano chords, or violin solos.'
+  },
+  {
+    id: 'srv-4',
+    icon: '🎤',
+    name: 'Vocal Feature & Studio Recording',
+    price: 'NPR 10,000',
+    rateValue: 'NPR 10,000 / $75',
+    description: 'Lead vocals, harmony stacks, backing arrangements for your original songs.'
+  },
+  {
+    id: 'srv-5',
+    icon: '🎪',
+    name: 'Live Performance / Gig Booking',
+    price: 'Custom',
+    rateValue: 'Custom Quote',
+    description: 'Acoustic unplugged sets, concert festivals, corporate galas & wedding shows.'
+  },
+  {
+    id: 'srv-6',
+    icon: '🎹',
+    name: '1-on-1 Music & Audio Mentorship',
+    price: 'NPR 5,000',
+    rateValue: 'NPR 5,000 / $40',
+    description: 'Guitar/Piano/Violin technique or Logic Pro/Pro Tools audio engineering clinic.'
+  }
+];
 
 const DEFAULT_SETTINGS = {
   whatsappNumber: '9779840515079',
@@ -309,6 +361,14 @@ class CMSStore {
         }
       });
 
+      // 5. Real-time Services listener
+      window.firebaseSync.listenCollection('services', (cloudServices) => {
+        if (Array.isArray(cloudServices) && cloudServices.length > 0) {
+          localStorage.setItem(CMS_STORAGE_KEYS.SERVICES, JSON.stringify(cloudServices));
+          window.dispatchEvent(new CustomEvent('cms:services-updated', { detail: cloudServices }));
+        }
+      });
+
       // Seed cloud data if first time
       const cloudTracks = await window.firebaseSync.loadCollection('tracks');
       if (!cloudTracks || cloudTracks.length === 0) {
@@ -317,6 +377,10 @@ class CMSStore {
       const cloudShows = await window.firebaseSync.loadCollection('shows');
       if (!cloudShows || cloudShows.length === 0) {
         window.firebaseSync.saveCollection('shows', this.getShows());
+      }
+      const cloudServices = await window.firebaseSync.loadCollection('services');
+      if (!cloudServices || cloudServices.length === 0) {
+        window.firebaseSync.saveCollection('services', this.getServices());
       }
     }, 400);
   }
@@ -327,6 +391,9 @@ class CMSStore {
     }
     if (!localStorage.getItem(CMS_STORAGE_KEYS.SHOWS)) {
       localStorage.setItem(CMS_STORAGE_KEYS.SHOWS, JSON.stringify(DEFAULT_SHOWS));
+    }
+    if (!localStorage.getItem(CMS_STORAGE_KEYS.SERVICES)) {
+      localStorage.setItem(CMS_STORAGE_KEYS.SERVICES, JSON.stringify(DEFAULT_SERVICES));
     }
     try {
       const storedTracks = JSON.parse(localStorage.getItem(CMS_STORAGE_KEYS.TRACKS) || '[]');
@@ -597,8 +664,41 @@ class CMSStore {
     if (window.firebaseSync) window.firebaseSync.saveCollection('gallery', gallery);
     return gallery;
   }
-    localStorage.setItem(CMS_STORAGE_KEYS.GALLERY, JSON.stringify(gallery));
-    return gallery;
+
+  // Services & Pricing Cards
+  getServices() {
+    try {
+      const stored = localStorage.getItem(CMS_STORAGE_KEYS.SERVICES);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+      return DEFAULT_SERVICES;
+    } catch (e) {
+      return DEFAULT_SERVICES;
+    }
+  }
+
+  addService(service) {
+    const services = this.getServices();
+    services.push(service);
+    localStorage.setItem(CMS_STORAGE_KEYS.SERVICES, JSON.stringify(services));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('services', services);
+    return services;
+  }
+
+  updateService(id, updatedFields) {
+    const services = this.getServices().map(s => s.id === id ? { ...s, ...updatedFields } : s);
+    localStorage.setItem(CMS_STORAGE_KEYS.SERVICES, JSON.stringify(services));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('services', services);
+    return services;
+  }
+
+  deleteService(id) {
+    const services = this.getServices().filter(s => s.id !== id);
+    localStorage.setItem(CMS_STORAGE_KEYS.SERVICES, JSON.stringify(services));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('services', services);
+    return services;
   }
 
   resetAllData() {
@@ -606,6 +706,7 @@ class CMSStore {
     localStorage.setItem(CMS_STORAGE_KEYS.SHOWS, JSON.stringify(DEFAULT_SHOWS));
     localStorage.setItem(CMS_STORAGE_KEYS.TRACKS, JSON.stringify(DEFAULT_TRACKS));
     localStorage.setItem(CMS_STORAGE_KEYS.GALLERY, JSON.stringify(DEFAULT_GALLERY));
+    localStorage.setItem(CMS_STORAGE_KEYS.SERVICES, JSON.stringify(DEFAULT_SERVICES));
     localStorage.setItem(CMS_STORAGE_KEYS.BOOKINGS, JSON.stringify(DEMO_BOOKINGS));
   }
 }

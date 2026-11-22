@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const kpiShows = document.getElementById('kpi-shows-count');
   const kpiTracks = document.getElementById('kpi-tracks-count');
   const kpiGallery = document.getElementById('kpi-gallery-count');
+  const kpiServices = document.getElementById('kpi-services-count');
 
   // Toast
   const toast = document.getElementById('admin-toast');
@@ -184,6 +185,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btn-add-photo-modal').addEventListener('click', () => {
       document.getElementById('modal-photo').classList.add('open');
     });
+
+    const btnAddServiceModal = document.getElementById('btn-add-service-modal');
+    if (btnAddServiceModal) {
+      btnAddServiceModal.addEventListener('click', () => {
+        const form = document.getElementById('form-service');
+        if (form) form.reset();
+        document.getElementById('service-id').value = '';
+        document.getElementById('modal-service-title').textContent = 'Add Service Card';
+        document.getElementById('btn-save-service').textContent = 'Save Service';
+        document.getElementById('modal-service').classList.add('open');
+      });
+    }
   }
 
   // Dashboard Loader
@@ -193,6 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderShows();
     renderTracks();
     renderGallery();
+    renderServices();
     loadSettings();
   }
 
@@ -201,6 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('cms:shows-updated', () => { updateKPIs(); renderShows(); });
   window.addEventListener('cms:gallery-updated', () => { updateKPIs(); renderGallery(); });
   window.addEventListener('cms:bookings-updated', () => { updateKPIs(); renderBookings(); });
+  window.addEventListener('cms:services-updated', () => { updateKPIs(); renderServices(); });
 
   function updateKPIs() {
     const bookings = store.getBookings();
@@ -216,6 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
     kpiShows.textContent = store.getShows().length;
     kpiTracks.textContent = store.getTracks().length;
     kpiGallery.textContent = store.getGallery().length;
+    if (kpiServices) kpiServices.textContent = store.getServices().length;
   }
 
   // 1. BOOKINGS CRM
@@ -828,7 +844,91 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast('Photo added to gallery.');
   });
 
-  // 5. SETTINGS
+  // 5. SERVICES & PRICING CARDS
+  function renderServices() {
+    const grid = document.getElementById('services-items-grid');
+    if (!grid) return;
+    const services = store.getServices();
+
+    grid.innerHTML = services.map(s => {
+      return `
+        <div class="item-card">
+          <div class="item-card-body">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+              <span style="font-size: 1.8rem; line-height: 1;">${s.icon || '🎵'}</span>
+              <span class="badge-status badge-confirmed" style="font-size: 0.85rem; font-weight: 700; color: var(--admin-gold);">${s.price || 'Custom'}</span>
+            </div>
+            <h4 style="color: #fff; font-size: 1.05rem; margin-bottom: 6px;">${s.name}</h4>
+            <div style="color: #94a3b8; font-size: 0.8rem; font-family: monospace; margin-bottom: 10px;">
+              Rate: <span style="color: #38bdf8;">${s.rateValue || s.price}</span>
+            </div>
+            <p style="color: #64748b; font-size: 0.82rem; line-height: 1.45; margin: 0;">${s.description || ''}</p>
+          </div>
+          <div class="item-card-footer">
+            <button onclick="editService('${s.id}')" class="btn btn-secondary btn-sm" style="padding: 5px 12px; font-size: 0.82rem;">✏️ Edit</button>
+            <button onclick="deleteService('${s.id}')" class="btn btn-secondary btn-sm" style="color: #ef4444; padding: 5px 12px; font-size: 0.82rem;">🗑️ Delete</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.editService = (id) => {
+    const services = store.getServices();
+    const service = services.find(s => s.id === id);
+    if (!service) return;
+
+    document.getElementById('service-id').value = service.id;
+    document.getElementById('service-icon').value = service.icon || '🎼';
+    document.getElementById('service-name').value = service.name || '';
+    document.getElementById('service-price').value = service.price || '';
+    document.getElementById('service-rate').value = service.rateValue || service.price || '';
+    document.getElementById('service-desc').value = service.description || '';
+    document.getElementById('modal-service-title').textContent = 'Edit Service Card';
+    document.getElementById('btn-save-service').textContent = 'Update Service';
+
+    document.getElementById('modal-service').classList.add('open');
+  };
+
+  window.deleteService = (id) => {
+    if (confirm('Are you sure you want to delete this service card? It will also be removed from the booking wizard.')) {
+      store.deleteService(id);
+      updateKPIs();
+      renderServices();
+      showToast('Service card deleted.');
+    }
+  };
+
+  const formService = document.getElementById('form-service');
+  if (formService) {
+    formService.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('service-id').value;
+      const serviceData = {
+        icon: document.getElementById('service-icon').value.trim() || '🎵',
+        name: document.getElementById('service-name').value.trim(),
+        price: document.getElementById('service-price').value.trim(),
+        rateValue: document.getElementById('service-rate').value.trim(),
+        description: document.getElementById('service-desc').value.trim()
+      };
+
+      if (id) {
+        store.updateService(id, serviceData);
+        showToast('Service card updated successfully!');
+      } else {
+        serviceData.id = `srv-${Date.now()}`;
+        store.addService(serviceData);
+        showToast('New service card added successfully!');
+      }
+
+      document.getElementById('modal-service').classList.remove('open');
+      formService.reset();
+      updateKPIs();
+      renderServices();
+    });
+  }
+
+  // 6. SETTINGS
   function loadSettings() {
     const s = store.getSettings();
     document.getElementById('set-whatsapp').value = s.whatsappNumber || '9779840515079';
