@@ -336,6 +336,14 @@ class AudioEngine {
             this.tracks[this.currentTrackIndex].durationSec = Math.floor(this.audioEl.duration);
           }
         });
+        this.audioEl.addEventListener('error', () => {
+          if (this.audioEl && track.audioUrl && this.audioEl.src !== track.audioUrl) {
+            this.audioEl.removeAttribute('crossorigin');
+            this.audioEl.src = track.audioUrl;
+            this.audioEl.load();
+            if (this.isPlaying) this.audioEl.play().catch(() => {});
+          }
+        });
       }
 
       // Stream via Cloudflare edge proxy to guarantee full CORS for real-time Web Audio analysis
@@ -403,6 +411,11 @@ class AudioEngine {
       this.stopAudioLoop();
       this.audioEl.play().catch(err => {
         console.warn('Real audio play deferred:', err);
+        if (track.audioUrl && this.audioEl.src !== track.audioUrl) {
+          this.audioEl.removeAttribute('crossorigin');
+          this.audioEl.src = track.audioUrl;
+          this.audioEl.play().catch(e => console.warn('Direct fallback error:', e));
+        }
       });
     } else {
       this.startAudioLoop();

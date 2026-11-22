@@ -328,7 +328,23 @@ class CMSStore {
     if (!localStorage.getItem(CMS_STORAGE_KEYS.SHOWS)) {
       localStorage.setItem(CMS_STORAGE_KEYS.SHOWS, JSON.stringify(DEFAULT_SHOWS));
     }
-    if (!localStorage.getItem(CMS_STORAGE_KEYS.TRACKS)) {
+    try {
+      const storedTracks = JSON.parse(localStorage.getItem(CMS_STORAGE_KEYS.TRACKS) || '[]');
+      if (storedTracks.length > 0) {
+        let changed = false;
+        storedTracks.forEach(t => {
+          if (t.id === 'track-1' && !t.audioUrl) {
+            t.audioUrl = DEFAULT_TRACKS[0].audioUrl;
+            changed = true;
+          }
+        });
+        if (changed) {
+          localStorage.setItem(CMS_STORAGE_KEYS.TRACKS, JSON.stringify(storedTracks));
+        }
+      } else {
+        localStorage.setItem(CMS_STORAGE_KEYS.TRACKS, JSON.stringify(DEFAULT_TRACKS));
+      }
+    } catch (e) {
       localStorage.setItem(CMS_STORAGE_KEYS.TRACKS, JSON.stringify(DEFAULT_TRACKS));
     }
     if (!localStorage.getItem(CMS_STORAGE_KEYS.GALLERY)) {
