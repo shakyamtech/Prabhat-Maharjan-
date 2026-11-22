@@ -196,6 +196,12 @@ document.addEventListener('DOMContentLoaded', () => {
     loadSettings();
   }
 
+  // Auto-sync dashboard in real-time when Cloud Firestore updates
+  window.addEventListener('cms:tracks-updated', () => { updateKPIs(); renderTracks(); });
+  window.addEventListener('cms:shows-updated', () => { updateKPIs(); renderShows(); });
+  window.addEventListener('cms:gallery-updated', () => { updateKPIs(); renderGallery(); });
+  window.addEventListener('cms:bookings-updated', () => { updateKPIs(); renderBookings(); });
+
   function updateKPIs() {
     const bookings = store.getBookings();
     const pending = bookings.filter(b => b.status === 'Pending').length;

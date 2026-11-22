@@ -269,6 +269,56 @@ const DEMO_BOOKINGS = [
 class CMSStore {
   constructor() {
     this.initDefaults();
+    this.initCloudSync();
+  }
+
+  initCloudSync() {
+    if (typeof window === 'undefined') return;
+    setTimeout(async () => {
+      if (!window.firebaseSync) return;
+
+      // 1. Real-time Tracks listener
+      window.firebaseSync.listenCollection('tracks', (cloudTracks) => {
+        if (Array.isArray(cloudTracks) && cloudTracks.length > 0) {
+          localStorage.setItem(CMS_STORAGE_KEYS.TRACKS, JSON.stringify(cloudTracks));
+          window.dispatchEvent(new CustomEvent('cms:tracks-updated', { detail: cloudTracks }));
+        }
+      });
+
+      // 2. Real-time Shows listener
+      window.firebaseSync.listenCollection('shows', (cloudShows) => {
+        if (Array.isArray(cloudShows) && cloudShows.length > 0) {
+          localStorage.setItem(CMS_STORAGE_KEYS.SHOWS, JSON.stringify(cloudShows));
+          window.dispatchEvent(new CustomEvent('cms:shows-updated', { detail: cloudShows }));
+        }
+      });
+
+      // 3. Real-time Gallery listener
+      window.firebaseSync.listenCollection('gallery', (cloudGallery) => {
+        if (Array.isArray(cloudGallery) && cloudGallery.length > 0) {
+          localStorage.setItem(CMS_STORAGE_KEYS.GALLERY, JSON.stringify(cloudGallery));
+          window.dispatchEvent(new CustomEvent('cms:gallery-updated', { detail: cloudGallery }));
+        }
+      });
+
+      // 4. Real-time Bookings listener
+      window.firebaseSync.listenCollection('bookings', (cloudBookings) => {
+        if (Array.isArray(cloudBookings) && cloudBookings.length > 0) {
+          localStorage.setItem(CMS_STORAGE_KEYS.BOOKINGS, JSON.stringify(cloudBookings));
+          window.dispatchEvent(new CustomEvent('cms:bookings-updated', { detail: cloudBookings }));
+        }
+      });
+
+      // Seed cloud data if first time
+      const cloudTracks = await window.firebaseSync.loadCollection('tracks');
+      if (!cloudTracks || cloudTracks.length === 0) {
+        window.firebaseSync.saveCollection('tracks', this.getTracks());
+      }
+      const cloudShows = await window.firebaseSync.loadCollection('shows');
+      if (!cloudShows || cloudShows.length === 0) {
+        window.firebaseSync.saveCollection('shows', this.getShows());
+      }
+    }, 400);
   }
 
   initDefaults() {
@@ -359,10 +409,10 @@ class CMSStore {
     const bookings = this.getBookings();
     bookings.unshift(booking);
     localStorage.setItem(CMS_STORAGE_KEYS.BOOKINGS, JSON.stringify(bookings));
-    // Also sync with client-side key
     try {
       localStorage.setItem('prabhat_maharjan_client_bookings', JSON.stringify(bookings));
     } catch (e) {}
+    if (window.firebaseSync) window.firebaseSync.saveCollection('bookings', bookings);
     return bookings;
   }
 
@@ -374,6 +424,7 @@ class CMSStore {
       return b;
     });
     localStorage.setItem(CMS_STORAGE_KEYS.BOOKINGS, JSON.stringify(bookings));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('bookings', bookings);
     return bookings;
   }
 
@@ -383,6 +434,7 @@ class CMSStore {
     try {
       localStorage.setItem('prabhat_maharjan_client_bookings', JSON.stringify(bookings));
     } catch (e) {}
+    if (window.firebaseSync) window.firebaseSync.saveCollection('bookings', bookings);
     return bookings;
   }
 
@@ -442,18 +494,21 @@ class CMSStore {
     const shows = this.getShows();
     shows.unshift(show);
     localStorage.setItem(CMS_STORAGE_KEYS.SHOWS, JSON.stringify(shows));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('shows', shows);
     return shows;
   }
 
   updateShow(id, updatedFields) {
     const shows = this.getShows().map(s => s.id === id ? { ...s, ...updatedFields } : s);
     localStorage.setItem(CMS_STORAGE_KEYS.SHOWS, JSON.stringify(shows));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('shows', shows);
     return shows;
   }
 
   deleteShow(id) {
     const shows = this.getShows().filter(s => s.id !== id);
     localStorage.setItem(CMS_STORAGE_KEYS.SHOWS, JSON.stringify(shows));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('shows', shows);
     return shows;
   }
 
@@ -485,18 +540,21 @@ class CMSStore {
     const tracks = this.getTracks();
     tracks.unshift(track);
     localStorage.setItem(CMS_STORAGE_KEYS.TRACKS, JSON.stringify(tracks));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('tracks', tracks);
     return tracks;
   }
 
   deleteTrack(id) {
     const tracks = this.getTracks().filter(t => t.id !== id);
     localStorage.setItem(CMS_STORAGE_KEYS.TRACKS, JSON.stringify(tracks));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('tracks', tracks);
     return tracks;
   }
 
   updateTrack(id, updatedFields) {
     const tracks = this.getTracks().map(t => t.id === id ? { ...t, ...updatedFields } : t);
     localStorage.setItem(CMS_STORAGE_KEYS.TRACKS, JSON.stringify(tracks));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('tracks', tracks);
     return tracks;
   }
 
@@ -513,11 +571,16 @@ class CMSStore {
     const gallery = this.getGallery();
     gallery.unshift(photo);
     localStorage.setItem(CMS_STORAGE_KEYS.GALLERY, JSON.stringify(gallery));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('gallery', gallery);
     return gallery;
   }
 
   deletePhoto(id) {
     const gallery = this.getGallery().filter(g => g.id !== id);
+    localStorage.setItem(CMS_STORAGE_KEYS.GALLERY, JSON.stringify(gallery));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('gallery', gallery);
+    return gallery;
+  }
     localStorage.setItem(CMS_STORAGE_KEYS.GALLERY, JSON.stringify(gallery));
     return gallery;
   }

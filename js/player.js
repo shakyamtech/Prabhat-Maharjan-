@@ -224,6 +224,17 @@ class AudioEngine {
 
     this.renderPlaylist();
     this.loadTrack(0, false);
+
+    // Listen for Cloud Firestore real-time track updates
+    window.addEventListener('cms:tracks-updated', (e) => {
+      if (Array.isArray(e.detail) && e.detail.length > 0) {
+        this.tracks = e.detail;
+        this.renderPlaylist();
+        if (!this.isPlaying && this.tracks[this.currentTrackIndex]) {
+          this.loadTrack(this.currentTrackIndex, false);
+        }
+      }
+    });
   }
 
   setMasteringMode(value) {
