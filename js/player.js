@@ -32,6 +32,7 @@ class AudioEngine {
         bpm: 78,
         description: 'Official single written, composed, and sung by Prabhat Maharjan. Mastered at Untitled Studio.',
         cover: 'assets/images/single-timi-kaha.jpg',
+        audioUrl: 'https://firebasestorage.googleapis.com/v0/b/prabhat-maharjan.firebasestorage.app/o/tracks%2Ftrack-1_1795150636370.mp3?alt=media&token=fb4b2c4f-8c6d-4925-843c-ff6dd6b61950',
         style: 'guitar-vocal'
       },
       {

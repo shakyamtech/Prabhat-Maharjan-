@@ -104,6 +104,7 @@ const DEFAULT_TRACKS = [
     bpm: 78,
     description: 'Official single written, composed, and sung by Prabhat Maharjan. Mastered at Untitled Studio.',
     cover: 'assets/images/single-timi-kaha.jpg',
+    audioUrl: 'https://firebasestorage.googleapis.com/v0/b/prabhat-maharjan.firebasestorage.app/o/tracks%2Ftrack-1_1795150636370.mp3?alt=media&token=fb4b2c4f-8c6d-4925-843c-ff6dd6b61950',
     style: 'guitar-vocal'
   },
   {
@@ -459,7 +460,22 @@ class CMSStore {
   // Tracks
   getTracks() {
     try {
-      return JSON.parse(localStorage.getItem(CMS_STORAGE_KEYS.TRACKS)) || DEFAULT_TRACKS;
+      const stored = JSON.parse(localStorage.getItem(CMS_STORAGE_KEYS.TRACKS));
+      if (stored && Array.isArray(stored) && stored.length > 0) {
+        let updated = false;
+        const list = stored.map(t => {
+          if (t.id === 'track-1' && !t.audioUrl) {
+            t.audioUrl = DEFAULT_TRACKS[0].audioUrl;
+            updated = true;
+          }
+          return t;
+        });
+        if (updated) {
+          localStorage.setItem(CMS_STORAGE_KEYS.TRACKS, JSON.stringify(list));
+        }
+        return list;
+      }
+      return DEFAULT_TRACKS;
     } catch (e) {
       return DEFAULT_TRACKS;
     }
