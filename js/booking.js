@@ -125,12 +125,14 @@ class BookingSystem {
           card.classList.add('active');
           this.selectedService = card.dataset.service || card.querySelector('.service-name')?.textContent.trim();
           this.selectedPrice = card.dataset.rate || card.querySelector('.service-rate-badge')?.textContent.trim() || 'Custom Quote';
+          this.updateHomepageSummary();
         });
       });
       const activeCard = document.querySelector('.service-select-card.active') || homeCards[0];
       if (activeCard) {
         this.selectedService = activeCard.dataset.service || activeCard.querySelector('.service-name')?.textContent.trim();
         this.selectedPrice = activeCard.dataset.rate || activeCard.querySelector('.service-rate-badge')?.textContent.trim() || 'Custom Quote';
+        this.updateHomepageSummary();
       }
     }
 
@@ -181,9 +183,11 @@ class BookingSystem {
     defaultDate.setDate(defaultDate.getDate() + 2);
     dateInput.value = defaultDate.toISOString().split('T')[0];
     this.selectedDate = dateInput.value;
+    this.updateHomepageSummary();
 
     dateInput.addEventListener('change', (e) => {
       this.selectedDate = e.target.value;
+      this.updateHomepageSummary();
     });
   }
 
@@ -201,13 +205,33 @@ class BookingSystem {
     });
 
     const slotBtns = document.querySelectorAll('.slot-btn');
-    slotBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        slotBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        this.selectedTimeSlot = btn.dataset.slot || btn.textContent.trim();
+    if (slotBtns.length > 0) {
+      const activeSlot = document.querySelector('.slot-btn.active') || slotBtns[0];
+      if (activeSlot) {
+        this.selectedTimeSlot = activeSlot.dataset.slot || activeSlot.textContent.trim();
+        this.updateHomepageSummary();
+      }
+      slotBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          slotBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          this.selectedTimeSlot = btn.dataset.slot || btn.textContent.trim();
+          this.updateHomepageSummary();
+        });
       });
-    });
+    }
+  }
+
+  updateHomepageSummary() {
+    const sService = document.getElementById('summary-service-text');
+    const sDate = document.getElementById('summary-date-text');
+    const sTime = document.getElementById('summary-time-text');
+    const sPrice = document.getElementById('summary-price-text');
+
+    if (sService && this.selectedService) sService.textContent = this.selectedService;
+    if (sDate && this.selectedDate) sDate.textContent = this.formatDate(this.selectedDate);
+    if (sTime && this.selectedTimeSlot) sTime.textContent = this.selectedTimeSlot;
+    if (sPrice && this.selectedPrice) sPrice.textContent = this.selectedPrice;
   }
 
   // Booking submit on booking.html
