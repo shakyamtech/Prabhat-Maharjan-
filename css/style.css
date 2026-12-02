@@ -794,86 +794,110 @@ img {
 }
 
 .talent-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(22, 26, 38, 0.92) 0%, rgba(13, 16, 24, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
   overflow: hidden;
-  transition: all var(--transition-smooth);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
   display: flex;
   flex-direction: column;
+  position: relative;
+  backdrop-filter: blur(12px);
 }
 
 .talent-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--border-gold);
-  box-shadow: var(--shadow-md), var(--shadow-glow);
+  transform: translateY(-7px);
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 28px rgba(245, 158, 11, 0.12);
 }
 
 .talent-img-box {
-  height: 200px;
+  height: 215px;
   overflow: hidden;
   position: relative;
+}
+
+.talent-img-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(16, 19, 29, 0.98) 0%, rgba(16, 19, 29, 0.35) 45%, transparent 100%);
+  pointer-events: none;
 }
 
 .talent-img-box img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease;
+  object-position: center 20%;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .talent-card:hover .talent-img-box img {
-  transform: scale(1.08);
+  transform: scale(1.07);
 }
 
 .talent-badge {
   position: absolute;
   top: 14px;
   left: 14px;
-  background: rgba(7, 8, 12, 0.85);
+  z-index: 2;
+  background: rgba(7, 8, 12, 0.82);
   backdrop-filter: blur(10px);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(245, 158, 11, 0.35);
   border-radius: var(--radius-full);
   padding: 4px 12px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
   color: var(--accent-gold);
   font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .talent-info {
-  padding: 24px;
+  padding: 16px 22px 24px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
 }
 
 .talent-title {
-  font-size: 1.35rem;
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   margin-bottom: 10px;
 }
 
 .talent-desc {
-  font-size: 0.94rem;
+  font-size: 0.91rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
   margin-bottom: 20px;
 }
 
 .talent-meta-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
   margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .talent-tag {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 3px 10px;
-  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.74rem;
   color: var(--text-secondary);
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.talent-card:hover .talent-tag {
+  border-color: rgba(245, 158, 11, 0.22);
+  color: #e2e8f0;
 }
 
 /* ==========================================================================
