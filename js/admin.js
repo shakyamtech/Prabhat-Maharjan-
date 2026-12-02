@@ -499,8 +499,8 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.appendChild(replaceAudioInput);
 
   window.triggerAudioReplace = (trackId) => {
-    if (!window.FIREBASE_READY) {
-      alert('Firebase Storage is not configured. Please verify js/firebase-config.js');
+    if (!window.CLOUDINARY_READY && !window.FIREBASE_READY) {
+      alert('Cloud Storage is not configured. Please verify js/cloudinary-upload.js');
       return;
     }
     replaceTargetTrackId = trackId;
@@ -521,12 +521,15 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(`Uploading audio for track (${file.name})...`);
 
     try {
-      const audioUrl = await window.uploadAudioToFirebase(file, trackId, (pct) => {
+      const uploadAudio = window.CLOUDINARY_READY && window.uploadAudioToCloud
+        ? window.uploadAudioToCloud
+        : window.uploadAudioToFirebase;
+      const audioUrl = await uploadAudio(file, trackId, (pct) => {
         if (btn) btn.textContent = `⏳ ${pct}%`;
       });
       store.updateTrack(trackId, { audioUrl });
       renderTracks();
-      showToast('🎵 Audio replaced successfully! Test in player.');
+      showToast('🎵 Audio replaced successfully on Cloudinary! Test in player.');
     } catch (err) {
       console.error(err);
       alert('Upload failed: ' + err.message);
@@ -565,7 +568,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       let coverUrl = '';
-      if (window.FIREBASE_READY && window.uploadCoverToFirebase) {
+      if (window.CLOUDINARY_READY && window.uploadImageToCloud) {
+        coverUrl = await window.uploadImageToCloud(file, 'prabhat_studio/covers');
+      } else if (window.FIREBASE_READY && window.uploadCoverToFirebase) {
         coverUrl = await window.uploadCoverToFirebase(file, trackId);
       } else {
         coverUrl = await new Promise((resolve) => {
@@ -619,20 +624,22 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       reader.readAsDataURL(file);
 
-      // 2. Upload to Firebase Cloud Storage if connected
-      if (window.FIREBASE_READY && window.uploadCoverToFirebase) {
+      // 2. Upload to Cloudinary (or Firebase Storage fallback)
+      if ((window.CLOUDINARY_READY && window.uploadImageToCloud) || (window.FIREBASE_READY && window.uploadCoverToFirebase)) {
         if (trackCoverStatus) {
           trackCoverStatus.textContent = '⏳ Uploading cover...';
           trackCoverStatus.style.color = 'var(--admin-gold)';
         }
         try {
-          const cloudUrl = await window.uploadCoverToFirebase(file, `cover_${Date.now()}`);
+          const cloudUrl = (window.CLOUDINARY_READY && window.uploadImageToCloud)
+            ? await window.uploadImageToCloud(file, 'prabhat_studio/covers')
+            : await window.uploadCoverToFirebase(file, `cover_${Date.now()}`);
           if (trackCoverInput) trackCoverInput.value = cloudUrl;
           if (trackCoverStatus) {
             trackCoverStatus.textContent = '🟢 Cloud cover saved!';
             trackCoverStatus.style.color = '#22c55e';
           }
-          showToast('Cover art uploaded to Cloud Storage!');
+          showToast('Cover art uploaded to Cloudinary!');
         } catch (err) {
           console.warn('Cover upload fallback:', err);
           if (trackCoverStatus) {
@@ -670,7 +677,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (progressWrap) progressWrap.style.display = 'block';
 
       try {
-        if (window.FIREBASE_READY && window.uploadAudioToFirebase) {
+        if (window.CLOUDINARY_READY && window.uploadAudioToCloud) {
+          audioUrl = await window.uploadAudioToCloud(audioFile, trackId, (pct) => {
+            if (progressBar) progressBar.style.width = pct + '%';
+            if (progressPct) progressPct.textContent = pct + '%';
+          });
+        } else if (window.FIREBASE_READY && window.uploadAudioToFirebase) {
           audioUrl = await window.uploadAudioToFirebase(audioFile, trackId, (pct) => {
             if (progressBar) progressBar.style.width = pct + '%';
             if (progressPct) progressPct.textContent = pct + '%';
@@ -755,20 +767,22 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       reader.readAsDataURL(file);
 
-      // 2. Upload to Firebase Storage if available
-      if (window.FIREBASE_READY && window.uploadCoverToFirebase) {
+      // 2. Upload to Cloudinary (or Firebase Storage fallback)
+      if ((window.CLOUDINARY_READY && window.uploadImageToCloud) || (window.FIREBASE_READY && window.uploadCoverToFirebase)) {
         if (photoUploadStatus) {
           photoUploadStatus.textContent = '⏳ Uploading to cloud...';
           photoUploadStatus.style.color = 'var(--admin-gold)';
         }
         try {
-          const cloudUrl = await window.uploadCoverToFirebase(file, `gallery_${Date.now()}`);
+          const cloudUrl = (window.CLOUDINARY_READY && window.uploadImageToCloud)
+            ? await window.uploadImageToCloud(file, 'prabhat_studio/gallery')
+            : await window.uploadCoverToFirebase(file, `gallery_${Date.now()}`);
           if (photoSrcInput) photoSrcInput.value = cloudUrl;
           if (photoUploadStatus) {
             photoUploadStatus.textContent = '🟢 Cloud photo saved!';
             photoUploadStatus.style.color = '#22c55e';
           }
-          showToast('Gallery photo uploaded to Cloud Storage!');
+          showToast('Gallery photo uploaded to Cloudinary!');
         } catch (err) {
           console.warn('Gallery upload fallback:', err);
           if (photoUploadStatus) {
