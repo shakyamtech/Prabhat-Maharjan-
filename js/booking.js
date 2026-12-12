@@ -99,6 +99,28 @@ class BookingSystem {
     }
   }
 
+  getServiceIconSvg(icon, id) {
+    const svgMap = {
+      '🎼': '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>',
+      '🎛️': '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>',
+      '🎸': '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-5 3 10 3-14 3 14 2-5h4"></path></svg>',
+      '🎤': '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>',
+      '🎙️': '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>',
+      '🎪': '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path></svg>',
+      '🎹': '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="9" y1="4" x2="9" y2="14"></line><line x1="15" y1="4" x2="15" y2="14"></line><line x1="12" y1="14" x2="12" y2="20"></line></svg>',
+      '🎵': '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>'
+    };
+    const idFallback = {
+      'srv-1': svgMap['🎼'],
+      'srv-2': svgMap['🎛️'],
+      'srv-3': svgMap['🎸'],
+      'srv-4': svgMap['🎤'],
+      'srv-5': svgMap['🎪'],
+      'srv-6': svgMap['🎹']
+    };
+    return svgMap[icon] || idFallback[id] || icon || svgMap['🎵'];
+  }
+
   initServiceSelectors() {
     const services = (window.cmsStore && window.cmsStore.getServices) ? window.cmsStore.getServices() : [];
 
@@ -108,7 +130,7 @@ class BookingSystem {
       homeGrid.innerHTML = services.map((s, idx) => `
         <div class="service-select-card ${idx === 0 ? 'active' : ''}" data-service="${s.name}" data-rate="${s.rateValue || s.price}">
           <div class="service-card-header">
-            <span class="service-icon-label">${s.icon || '🎵'}</span>
+            <span class="service-icon-label" aria-hidden="true">${this.getServiceIconSvg(s.icon, s.id)}</span>
             <span class="service-rate-badge">${s.price || 'Custom'}</span>
           </div>
           <div class="service-name">${s.name}</div>
@@ -143,7 +165,7 @@ class BookingSystem {
         <label class="service-card ${idx === 0 ? 'active' : ''}">
           <input type="radio" name="service" value="${s.id}" ${idx === 0 ? 'checked' : ''}>
           <div class="service-card-body">
-            <span class="service-icon">${s.icon || '🎵'}</span>
+            <span class="service-icon" aria-hidden="true">${this.getServiceIconSvg(s.icon, s.id)}</span>
             <h4>${s.name}</h4>
             <p>${s.description || ''}</p>
             <span class="service-fee">${s.rateValue || s.price}</span>

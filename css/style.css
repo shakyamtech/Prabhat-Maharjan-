@@ -1588,6 +1588,10 @@ input:checked + .toggle-slider:before {
 
 .service-icon-label {
   font-size: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
 }
 
 .service-rate-badge {
