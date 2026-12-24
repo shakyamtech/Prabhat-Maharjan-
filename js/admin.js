@@ -271,6 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const d = new Date(c.commit.author.date);
           let rawMsg = c.commit.message.split('\n')[0];
           rawMsg = rawMsg.replace(/^(feat|fix|style|chore|refactor|docs)(\([^)]+\))?:\s*/i, '');
+          rawMsg = rawMsg.replace(/KhataPlus-style\s*/gi, '').replace(/Mahesh Shakya/gi, 'developer');
           rawMsg = rawMsg.charAt(0).toUpperCase() + rawMsg.slice(1);
           return {
             sha: c.sha.slice(0, 7),
