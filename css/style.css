@@ -149,17 +149,27 @@ img {
 .section-tag {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent-gold);
-  background: rgba(245, 158, 11, 0.1);
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-gold);
-  margin-bottom: 16px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  margin-bottom: 14px;
+}
+
+.section-tag::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background: var(--accent-gold);
+  border-radius: 2px;
 }
 
 .section-title {
@@ -260,18 +270,20 @@ img {
   font-size: 1.05rem;
 }
 
-/* Status Indicator Beacon */
+/* Status Indicator Beacon - Clean Editorial Line */
 .status-beacon {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  border-radius: var(--radius-full);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #34d399;
+  padding: 0 14px 0 0;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border-subtle);
+  border-radius: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
 }
 
 .beacon-dot {
@@ -939,13 +951,16 @@ img {
 .player-badge-live {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent-gold);
-  background: rgba(245, 158, 11, 0.12);
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
   margin-bottom: 8px;
 }
 
@@ -4905,13 +4920,9 @@ body,
 }
 
 /* Light Mode Audio Player Polish */
-:root[data-theme="bright-coral"] .player-badge-live {
-  background: rgba(232, 80, 40, 0.12);
-  color: var(--accent-gold-dark);
-}
-
+:root[data-theme="bright-coral"] .player-badge-live,
 :root[data-theme="ivory-gold"] .player-badge-live {
-  background: rgba(37, 99, 235, 0.12);
+  background: transparent;
   color: var(--accent-gold-dark);
 }
 
@@ -5038,15 +5049,14 @@ body,
 
 :root[data-theme="bright-coral"] .section-tag,
 :root[data-theme="ivory-gold"] .section-tag {
-  background: rgba(232, 80, 40, 0.1);
+  background: transparent;
   color: var(--accent-gold-dark);
-  border-color: rgba(232, 80, 40, 0.25);
+  border: none;
 }
 
-:root[data-theme="ivory-gold"] .section-tag {
-  background: rgba(37, 99, 235, 0.1);
-  color: var(--accent-gold-dark);
-  border-color: rgba(37, 99, 235, 0.25);
+:root[data-theme="bright-coral"] .section-tag::before,
+:root[data-theme="ivory-gold"] .section-tag::before {
+  background: var(--accent-gold-dark);
 }
 
 :root[data-theme="bright-coral"] .hero-badge-pill,
