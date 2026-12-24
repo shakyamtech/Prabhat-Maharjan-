@@ -50,12 +50,12 @@
 
     :root[data-theme="ivory-gold"] {
       --admin-bg: #f8fafc;
-      --admin-sidebar-bg: #f1f5f9;
+      --admin-sidebar-bg: #eef2f7;
       --admin-surface: #ffffff;
       --admin-surface-card: #ffffff;
       --admin-border: rgba(15, 23, 42, 0.1);
-      --admin-border-hover: rgba(217, 119, 6, 0.4);
-      --admin-gold: #d97706;
+      --admin-border-hover: rgba(37, 99, 235, 0.4);
+      --admin-gold: #2563eb;
       --admin-text: #0f172a;
       --admin-text-body: #1e293b;
       --admin-text-muted: #475569;
@@ -75,6 +75,11 @@
     }
 
     /* Bright Theme Contrast Overrides for Admin Panel */
+    :root[data-theme="bright-coral"],
+    :root[data-theme="ivory-gold"] {
+      color-scheme: light;
+    }
+
     :root[data-theme="bright-coral"] body,
     :root[data-theme="ivory-gold"] body {
       background-color: var(--admin-bg);
@@ -109,6 +114,19 @@
     :root[data-theme="bright-coral"] [style*="color: #fff"],
     :root[data-theme="ivory-gold"] [style*="color: #fff"] {
       color: var(--admin-text) !important;
+    }
+
+    :root[data-theme="bright-coral"] [style*="color: #e2e8f0"],
+    :root[data-theme="ivory-gold"] [style*="color: #e2e8f0"],
+    :root[data-theme="bright-coral"] [style*="color: #cbd5e1"],
+    :root[data-theme="ivory-gold"] [style*="color: #cbd5e1"] {
+      color: var(--admin-text-body) !important;
+    }
+
+    :root[data-theme="bright-coral"] select option,
+    :root[data-theme="ivory-gold"] select option {
+      background: #ffffff;
+      color: #0f172a;
     }
 
     :root[data-theme="bright-coral"] .sidebar-nav-item,
@@ -1221,7 +1239,7 @@
                   <label for="set-theme">Active Website Theme</label>
                   <select id="set-theme" class="form-control" style="font-weight: 600;">
                     <option value="bright-coral">☀️ Bright Studio (Warm Cream &amp; Vibrant Coral) — Recommended</option>
-                    <option value="ivory-gold">✨ Ivory Daylight (Crisp Pearl White &amp; Royal Gold)</option>
+                    <option value="ivory-gold">💎 Royal Sapphire &amp; Pearl (Crisp White &amp; Blue)</option>
                     <option value="espresso-coral">🎙️ Espresso Editorial (Warm Dark Roast &amp; Coral)</option>
                     <option value="midnight-gold">🌙 Midnight Gold (Classic Dark Studio)</option>
                   </select>

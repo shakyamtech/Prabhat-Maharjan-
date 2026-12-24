@@ -4463,36 +4463,36 @@ body,
   --shadow-glow: 0 10px 30px rgba(232, 80, 40, 0.16);
 }
 
-/* 2. IVORY DAYLIGHT (Crisp Pearl White & Royal Gold) */
+/* 2. ROYAL SAPPHIRE & PEARL (Crisp Pearl White & Vibrant Royal Blue) */
 :root[data-theme="ivory-gold"] {
   --bg-dark: #f8fafc;
-  --bg-surface: #f1f5f9;
+  --bg-surface: #eef2f7;
   --bg-card: #ffffff;
-  --bg-card-hover: #fffbeb;
+  --bg-card-hover: #eff6ff;
   --bg-glass: rgba(15, 23, 42, 0.035);
   --bg-glass-elevated: rgba(15, 23, 42, 0.065);
 
   --border-subtle: rgba(15, 23, 42, 0.1);
-  --border-focus: rgba(217, 119, 6, 0.5);
-  --border-gold: rgba(217, 119, 6, 0.35);
+  --border-focus: rgba(37, 99, 235, 0.5);
+  --border-gold: rgba(37, 99, 235, 0.32);
 
-  --accent-gold: #d97706;
-  --accent-gold-light: #f59e0b;
-  --accent-gold-dark: #b45309;
-  --accent-gold-glow: rgba(217, 119, 6, 0.18);
+  --accent-gold: #2563eb;
+  --accent-gold-light: #3b82f6;
+  --accent-gold-dark: #1d4ed8;
+  --accent-gold-glow: rgba(37, 99, 235, 0.2);
 
-  --accent-violet: #6d28d9;
-  --accent-violet-light: #7c3aed;
+  --accent-violet: #7c3aed;
+  --accent-violet-light: #8b5cf6;
 
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #64748b;
-  --text-highlight: #78350f;
+  --text-highlight: #1e3a8a;
 
   --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.11);
-  --shadow-glow: 0 10px 30px rgba(217, 119, 6, 0.16);
+  --shadow-glow: 0 10px 30px rgba(37, 99, 235, 0.16);
 }
 
 /* 3. ESPRESSO CORAL (Whispr Dark Roast & Terracotta) */
@@ -4678,8 +4678,14 @@ body,
   border-color: var(--accent-gold);
 }
 
+:root[data-theme="ivory-gold"] .btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+}
+
 :root[data-theme="ivory-gold"] .service-select-card.active {
-  background: #fffbeb;
+  background: #eff6ff;
 }
 
 :root[data-theme="bright-coral"] .btn-secondary,
@@ -4793,7 +4799,7 @@ body,
 :root[data-theme="ivory-gold"] .hero-headline span.gradient-text,
 :root[data-theme="ivory-gold"] .section-title .text-gradient,
 :root[data-theme="ivory-gold"] .text-gradient {
-  background: linear-gradient(135deg, #0f172a 0%, #b45309 58%, #d97706 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #3b82f6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -4834,9 +4840,9 @@ body,
 }
 
 :root[data-theme="ivory-gold"] .section-tag {
-  background: rgba(217, 119, 6, 0.1);
+  background: rgba(37, 99, 235, 0.1);
   color: var(--accent-gold-dark);
-  border-color: rgba(217, 119, 6, 0.25);
+  border-color: rgba(37, 99, 235, 0.25);
 }
 
 :root[data-theme="bright-coral"] .hero-badge-pill,
