@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Studio CMS">
   <link rel="apple-touch-icon" href="assets/images/hero-artist.jpg">
-  <link rel="stylesheet" href="css/style.css?v=20261224a">
+  <link rel="stylesheet" href="css/style.css?v=20261224b">
   <style>
     /* ==========================================================================
        ADMIN SIDEBAR & MODERN SAAS DASHBOARD STYLES
@@ -29,7 +29,138 @@
       --admin-green: #10b981;
       --admin-red: #ef4444;
       --admin-blue: #3b82f6;
+      --admin-text: #f8fafc;
+      --admin-text-body: #e2e8f0;
+      --admin-text-muted: #94a3b8;
       --sidebar-width: 275px;
+    }
+
+    :root[data-theme="bright-coral"] {
+      --admin-bg: #faf7f2;
+      --admin-sidebar-bg: #f3ede4;
+      --admin-surface: #ffffff;
+      --admin-surface-card: #ffffff;
+      --admin-border: rgba(26, 20, 18, 0.1);
+      --admin-border-hover: rgba(232, 80, 40, 0.4);
+      --admin-gold: #e85028;
+      --admin-text: #1a1412;
+      --admin-text-body: #292524;
+      --admin-text-muted: #57534e;
+    }
+
+    :root[data-theme="ivory-gold"] {
+      --admin-bg: #f8fafc;
+      --admin-sidebar-bg: #f1f5f9;
+      --admin-surface: #ffffff;
+      --admin-surface-card: #ffffff;
+      --admin-border: rgba(15, 23, 42, 0.1);
+      --admin-border-hover: rgba(217, 119, 6, 0.4);
+      --admin-gold: #d97706;
+      --admin-text: #0f172a;
+      --admin-text-body: #1e293b;
+      --admin-text-muted: #475569;
+    }
+
+    :root[data-theme="espresso-coral"] {
+      --admin-bg: #180d0c;
+      --admin-sidebar-bg: #211210;
+      --admin-surface: #281614;
+      --admin-surface-card: #301b18;
+      --admin-border: rgba(245, 240, 232, 0.1);
+      --admin-border-hover: rgba(234, 82, 43, 0.45);
+      --admin-gold: #ea522b;
+      --admin-text: #f5f0e8;
+      --admin-text-body: #e7ddd6;
+      --admin-text-muted: #b5a69c;
+    }
+
+    /* Bright Theme Contrast Overrides for Admin Panel */
+    :root[data-theme="bright-coral"] body,
+    :root[data-theme="ivory-gold"] body {
+      background-color: var(--admin-bg);
+      color: var(--admin-text-body);
+    }
+
+    :root[data-theme="bright-coral"] #auth-screen,
+    :root[data-theme="ivory-gold"] #auth-screen {
+      background: radial-gradient(circle at top center, rgba(232, 80, 40, 0.12) 0%, var(--admin-bg) 70%);
+    }
+
+    :root[data-theme="bright-coral"] .admin-brand-title,
+    :root[data-theme="ivory-gold"] .admin-brand-title,
+    :root[data-theme="bright-coral"] .auth-title,
+    :root[data-theme="ivory-gold"] .auth-title,
+    :root[data-theme="bright-coral"] .panel-title,
+    :root[data-theme="ivory-gold"] .panel-title,
+    :root[data-theme="bright-coral"] .kpi-val,
+    :root[data-theme="ivory-gold"] .kpi-val,
+    :root[data-theme="bright-coral"] .sidebar-user-name,
+    :root[data-theme="ivory-gold"] .sidebar-user-name,
+    :root[data-theme="bright-coral"] .item-card h4,
+    :root[data-theme="ivory-gold"] .item-card h4,
+    :root[data-theme="bright-coral"] .data-table td,
+    :root[data-theme="ivory-gold"] .data-table td,
+    :root[data-theme="bright-coral"] .modal-box h3,
+    :root[data-theme="ivory-gold"] .modal-box h3,
+    :root[data-theme="bright-coral"] .form-group label,
+    :root[data-theme="ivory-gold"] .form-group label,
+    :root[data-theme="bright-coral"] #current-tab-title,
+    :root[data-theme="ivory-gold"] #current-tab-title,
+    :root[data-theme="bright-coral"] [style*="color: #fff"],
+    :root[data-theme="ivory-gold"] [style*="color: #fff"] {
+      color: var(--admin-text) !important;
+    }
+
+    :root[data-theme="bright-coral"] .sidebar-nav-item,
+    :root[data-theme="ivory-gold"] .sidebar-nav-item {
+      color: var(--admin-text-muted);
+    }
+
+    :root[data-theme="bright-coral"] .sidebar-nav-item.active,
+    :root[data-theme="ivory-gold"] .sidebar-nav-item.active {
+      background: rgba(232, 80, 40, 0.1);
+      color: var(--admin-gold);
+      border-color: rgba(232, 80, 40, 0.25);
+    }
+
+    :root[data-theme="bright-coral"] .form-control,
+    :root[data-theme="ivory-gold"] .form-control,
+    :root[data-theme="bright-coral"] .filter-input,
+    :root[data-theme="ivory-gold"] .filter-input,
+    :root[data-theme="bright-coral"] .filter-select,
+    :root[data-theme="ivory-gold"] .filter-select {
+      background: var(--admin-bg) !important;
+      color: var(--admin-text) !important;
+      border-color: var(--admin-border) !important;
+    }
+
+    :root[data-theme="bright-coral"] .admin-topbar,
+    :root[data-theme="ivory-gold"] .admin-topbar,
+    :root[data-theme="bright-coral"] .modal-box,
+    :root[data-theme="ivory-gold"] .modal-box,
+    :root[data-theme="bright-coral"] .kpi-card,
+    :root[data-theme="ivory-gold"] .kpi-card,
+    :root[data-theme="bright-coral"] .item-card,
+    :root[data-theme="ivory-gold"] .item-card,
+    :root[data-theme="bright-coral"] .data-table-wrapper,
+    :root[data-theme="ivory-gold"] .data-table-wrapper {
+      background: #ffffff;
+      border-color: var(--admin-border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    :root[data-theme="bright-coral"] .btn-secondary,
+    :root[data-theme="ivory-gold"] .btn-secondary {
+      background: #ffffff;
+      color: var(--admin-text);
+      border: 1px solid var(--admin-border);
+    }
+
+    :root[data-theme="bright-coral"] #admin-toast,
+    :root[data-theme="ivory-gold"] #admin-toast {
+      background: #ffffff;
+      color: var(--admin-text);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     }
 
     * {
@@ -1468,7 +1599,7 @@
   <script src="js/cloudinary-upload.js?v=20261202a"></script>
   <script src="js/firebase-upload.js?v=20261122c"></script>
   <script src="js/firebase-db.js?v=20261122c"></script>
-  <script src="js/cms-store.js?v=20261224a"></script>
-  <script src="js/admin.js?v=20261224a"></script>
+  <script src="js/cms-store.js?v=20261224b"></script>
+  <script src="js/admin.js?v=20261224b"></script>
 </body>
 </html>

@@ -4658,6 +4658,99 @@ textarea.form-control {
   box-shadow: 0 8px 24px rgba(232, 80, 40, 0.28);
 }
 
+/* Additional Bright Mode Contrast Guarantees (No invisible white-on-white text anywhere) */
+:root[data-theme="bright-coral"] h1,
+:root[data-theme="bright-coral"] h2,
+:root[data-theme="bright-coral"] h3,
+:root[data-theme="bright-coral"] h4,
+:root[data-theme="bright-coral"] h5,
+:root[data-theme="ivory-gold"] h1,
+:root[data-theme="ivory-gold"] h2,
+:root[data-theme="ivory-gold"] h3,
+:root[data-theme="ivory-gold"] h4,
+:root[data-theme="ivory-gold"] h5,
+:root[data-theme="bright-coral"] .insta-username,
+:root[data-theme="ivory-gold"] .insta-username,
+:root[data-theme="bright-coral"] .playlist-item-title,
+:root[data-theme="ivory-gold"] .playlist-item-title,
+:root[data-theme="bright-coral"] .player-track-title,
+:root[data-theme="ivory-gold"] .player-track-title,
+:root[data-theme="bright-coral"] .control-btn,
+:root[data-theme="ivory-gold"] .control-btn,
+:root[data-theme="bright-coral"] .modal-row span:last-child,
+:root[data-theme="ivory-gold"] .modal-row span:last-child,
+:root[data-theme="bright-coral"] .toast-message,
+:root[data-theme="ivory-gold"] .toast-message {
+  color: var(--text-primary);
+}
+
+:root[data-theme="bright-coral"] .insta-profile-bar,
+:root[data-theme="ivory-gold"] .insta-profile-bar,
+:root[data-theme="bright-coral"] .playlist-item,
+:root[data-theme="ivory-gold"] .playlist-item,
+:root[data-theme="bright-coral"] .modal-details-box,
+:root[data-theme="ivory-gold"] .modal-details-box,
+:root[data-theme="bright-coral"] .toast-message,
+:root[data-theme="ivory-gold"] .toast-message {
+  background: #ffffff;
+  border-color: var(--border-subtle);
+}
+
+:root[data-theme="bright-coral"] .playlist-item.active,
+:root[data-theme="ivory-gold"] .playlist-item.active {
+  background: var(--bg-card-hover);
+  border-color: var(--accent-gold);
+}
+
+:root[data-theme="bright-coral"] .slot-btn.active,
+:root[data-theme="ivory-gold"] .slot-btn.active,
+:root[data-theme="bright-coral"] .slot-pill.active,
+:root[data-theme="ivory-gold"] .slot-pill.active,
+:root[data-theme="bright-coral"] .filter-btn.active,
+:root[data-theme="ivory-gold"] .filter-btn.active {
+  background: var(--accent-gold);
+  color: #ffffff;
+  border-color: var(--accent-gold);
+}
+
+:root[data-theme="bright-coral"] .text-gradient {
+  background: linear-gradient(135deg, #d63c18 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme="ivory-gold"] .text-gradient {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme="bright-coral"] .section-tag,
+:root[data-theme="ivory-gold"] .section-tag {
+  background: rgba(232, 80, 40, 0.1);
+  color: var(--accent-gold-dark);
+  border-color: rgba(232, 80, 40, 0.25);
+}
+
+:root[data-theme="ivory-gold"] .section-tag {
+  background: rgba(217, 119, 6, 0.1);
+  color: var(--accent-gold-dark);
+  border-color: rgba(217, 119, 6, 0.25);
+}
+
+:root[data-theme="bright-coral"] .hero-badge-pill,
+:root[data-theme="ivory-gold"] .hero-badge-pill {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+:root[data-theme="bright-coral"] .layer-badge,
+:root[data-theme="ivory-gold"] .layer-badge {
+  color: #ffffff;
+}
+
+
 
 
 

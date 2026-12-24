@@ -5,6 +5,24 @@
 document.addEventListener('DOMContentLoaded', () => {
   const store = window.cmsStore;
 
+  function applyAdminTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme || 'bright-coral');
+  }
+  applyAdminTheme(store.getSettings().websiteTheme);
+  window.addEventListener('cms:settings-updated', (e) => {
+    const s = (e && e.detail) ? e.detail : store.getSettings();
+    applyAdminTheme(s.websiteTheme);
+    const themeEl = document.getElementById('set-theme');
+    if (themeEl) themeEl.value = s.websiteTheme || 'bright-coral';
+  });
+
+  const themeSelectEl = document.getElementById('set-theme');
+  if (themeSelectEl) {
+    themeSelectEl.addEventListener('change', (e) => {
+      applyAdminTheme(e.target.value);
+    });
+  }
+
   // DOM Elements
   const authScreen = document.getElementById('auth-screen');
   const adminApp = document.getElementById('admin-app');
