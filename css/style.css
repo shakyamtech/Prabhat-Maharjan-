@@ -4624,8 +4624,61 @@ body,
 :root[data-theme="bright-coral"] .mastering-section,
 :root[data-theme="ivory-gold"] .mastering-section,
 :root[data-theme="bright-coral"] .shows-section,
-:root[data-theme="ivory-gold"] .shows-section {
+:root[data-theme="ivory-gold"] .shows-section,
+:root[data-theme="bright-coral"] .booking-section,
+:root[data-theme="ivory-gold"] .booking-section,
+:root[data-theme="bright-coral"] .about-section,
+:root[data-theme="ivory-gold"] .about-section,
+:root[data-theme="bright-coral"] .instagram-section,
+:root[data-theme="ivory-gold"] .instagram-section {
   background: var(--bg-surface);
+}
+
+:root[data-theme="bright-coral"] .about-section,
+:root[data-theme="ivory-gold"] .about-section,
+:root[data-theme="bright-coral"] .instagram-section,
+:root[data-theme="ivory-gold"] .instagram-section {
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-dark) 100%);
+}
+
+:root[data-theme="bright-coral"] .hero-frame-wrapper {
+  background: linear-gradient(145deg, rgba(232, 80, 40, 0.45) 0%, rgba(255, 255, 255, 0.8) 50%, rgba(249, 115, 22, 0.35) 100%);
+}
+
+:root[data-theme="ivory-gold"] .hero-frame-wrapper {
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.4) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(59, 130, 246, 0.3) 100%);
+}
+
+:root[data-theme="bright-coral"] .hero-glow-amber {
+  background: radial-gradient(circle, rgba(232, 80, 40, 0.14) 0%, transparent 70%);
+}
+:root[data-theme="bright-coral"] .hero-glow-violet {
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.12) 0%, transparent 70%);
+}
+
+:root[data-theme="ivory-gold"] .hero-glow-amber {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, transparent 70%);
+}
+:root[data-theme="ivory-gold"] .hero-glow-violet {
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, transparent 70%);
+}
+
+:root[data-theme="bright-coral"] .countdown-banner {
+  background: linear-gradient(135deg, rgba(232, 80, 40, 0.08) 0%, rgba(249, 115, 22, 0.06) 100%);
+  border-color: rgba(232, 80, 40, 0.25);
+}
+
+:root[data-theme="ivory-gold"] .countdown-banner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(59, 130, 246, 0.05) 100%);
+  border-color: rgba(37, 99, 235, 0.25);
+}
+
+:root[data-theme="ivory-gold"] .service-card.active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(59, 130, 246, 0.05) 100%);
+}
+
+:root[data-theme="bright-coral"] .service-card.active {
+  background: linear-gradient(135deg, rgba(232, 80, 40, 0.09) 0%, rgba(249, 115, 22, 0.06) 100%);
 }
 
 :root[data-theme="bright-coral"] .talent-card,
@@ -4755,8 +4808,72 @@ body,
 :root[data-theme="bright-coral"] .modal-row span:last-child,
 :root[data-theme="ivory-gold"] .modal-row span:last-child,
 :root[data-theme="bright-coral"] .toast-message,
-:root[data-theme="ivory-gold"] .toast-message {
+:root[data-theme="ivory-gold"] .toast-message,
+:root[data-theme="bright-coral"] .about-quote,
+:root[data-theme="ivory-gold"] .about-quote,
+:root[data-theme="bright-coral"] .playlist-header-title,
+:root[data-theme="ivory-gold"] .playlist-header-title,
+:root[data-theme="bright-coral"] .playlist-track-title,
+:root[data-theme="ivory-gold"] .playlist-track-title,
+:root[data-theme="bright-coral"] .ctrl-btn:hover,
+:root[data-theme="ivory-gold"] .ctrl-btn:hover,
+:root[data-theme="bright-coral"] .slot-btn:hover,
+:root[data-theme="ivory-gold"] .slot-btn:hover,
+:root[data-theme="bright-coral"] .slot-pill:hover,
+:root[data-theme="ivory-gold"] .slot-pill:hover,
+:root[data-theme="bright-coral"] .show-day,
+:root[data-theme="ivory-gold"] .show-day,
+:root[data-theme="bright-coral"] .insta-names h4,
+:root[data-theme="ivory-gold"] .insta-names h4,
+:root[data-theme="bright-coral"] .insta-stat strong,
+:root[data-theme="ivory-gold"] .insta-stat strong,
+:root[data-theme="bright-coral"] .client-name,
+:root[data-theme="ivory-gold"] .client-name,
+:root[data-theme="bright-coral"] .footer-col-title,
+:root[data-theme="ivory-gold"] .footer-col-title,
+:root[data-theme="bright-coral"] .nav-toggle,
+:root[data-theme="ivory-gold"] .nav-toggle,
+:root[data-theme="bright-coral"] .wizard-step.active .step-text,
+:root[data-theme="ivory-gold"] .wizard-step.active .step-text,
+:root[data-theme="bright-coral"] .panel-heading,
+:root[data-theme="ivory-gold"] .panel-heading,
+:root[data-theme="bright-coral"] .service-card h4,
+:root[data-theme="ivory-gold"] .service-card h4,
+:root[data-theme="bright-coral"] .summary-row strong,
+:root[data-theme="ivory-gold"] .summary-row strong,
+:root[data-theme="bright-coral"] .cd-number,
+:root[data-theme="ivory-gold"] .cd-number,
+:root[data-theme="bright-coral"] .form-control option,
+:root[data-theme="ivory-gold"] .form-control option,
+:root[data-theme="bright-coral"] .modal-close-btn:hover,
+:root[data-theme="ivory-gold"] .modal-close-btn:hover {
   color: var(--text-primary);
+}
+
+:root[data-theme="bright-coral"] .form-control option,
+:root[data-theme="ivory-gold"] .form-control option {
+  background: #ffffff;
+}
+
+:root[data-theme="bright-coral"] .studio-card-icon {
+  background: rgba(232, 80, 40, 0.12);
+  color: var(--accent-gold);
+}
+
+:root[data-theme="ivory-gold"] .studio-card-icon {
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--accent-gold);
+}
+
+:root[data-theme="bright-coral"] .icon-mixing {
+  background: rgba(249, 115, 22, 0.14);
+  color: var(--accent-gold);
+}
+
+:root[data-theme="ivory-gold"] .icon-instruments,
+:root[data-theme="ivory-gold"] .icon-mixing {
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--accent-gold);
 }
 
 :root[data-theme="bright-coral"] .insta-profile-bar,
