@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const listEl = document.getElementById('about-changelog-list');
     if (!listEl) return;
 
-    // Group items by Date so each date appears only ONCE as a header
+    // Group items by Date so each date appears once as a clean release card
     const groups = [];
     const groupMap = {};
     items.forEach(item => {
@@ -222,22 +222,35 @@ document.addEventListener('DOMContentLoaded', () => {
       groupMap[item.dateOnly].push(item);
     });
 
-    listEl.innerHTML = groups.map(g => `
-      <div style="padding: 12px 14px; border-radius: 12px; border: 1px solid var(--admin-border); background: var(--admin-bg);">
-        <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--admin-gold); padding-bottom: 8px; border-bottom: 1px solid var(--admin-border); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
-          <span>📅 ${g.date}</span>
-          <span style="color: var(--admin-text-muted); font-weight: 600; font-size: 0.72rem;">${g.entries.length} update${g.entries.length > 1 ? 's' : ''}</span>
+    const releaseTitles = [
+      'Latest Updates & Live Theme Polish',
+      'Editorial Icons & Motion Upgrades',
+      'Cloudflare Edge SEO & Redirects',
+      'Cloudinary CDN & Booking Summary',
+      'Dynamic Services & Firestore Sync'
+    ];
+
+    listEl.innerHTML = groups.map((g, idx) => {
+      const verNum = `v2.${Math.max(5 - idx, 0)}`;
+      const title = releaseTitles[idx] || 'Studio System Updates';
+      const currentBadge = idx === 0
+        ? `<span style="background: rgba(16, 185, 129, 0.16); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35); font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-left: 8px; text-transform: none; letter-spacing: 0;">Current</span>`
+        : '';
+
+      return `
+        <div style="padding: 14px 16px; border-radius: 12px; border: 1px solid var(--admin-border); background: var(--admin-bg);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+            <div style="font-size: 0.92rem; font-weight: 800; color: var(--admin-text); display: flex; align-items: center; flex-wrap: wrap;">
+              <span>${verNum} — ${title}</span>${currentBadge}
+            </div>
+            <span style="font-size: 0.78rem; color: var(--admin-text-muted); font-weight: 600; white-space: nowrap;">${g.date}</span>
+          </div>
+          <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--admin-text-body); line-height: 1.5;">
+            ${g.entries.map(item => `<li>${item.msg}</li>`).join('')}
+          </ul>
         </div>
-        <ul style="margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--admin-text-body); line-height: 1.45;">
-          ${g.entries.map(item => `
-            <li>
-              <span style="color: var(--admin-text-muted); font-size: 0.72rem; font-weight: 600;">[${item.timeOnly}]</span>
-              ${item.msg}
-            </li>
-          `).join('')}
-        </ul>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   async function loadLiveGitHubChangelog() {
