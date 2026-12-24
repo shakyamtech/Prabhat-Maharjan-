@@ -227,12 +227,16 @@ document.addEventListener('DOMContentLoaded', () => {
       'Editorial Icons & Motion Upgrades',
       'Cloudflare Edge SEO & Redirects',
       'Cloudinary CDN & Booking Summary',
-      'Dynamic Services & Firestore Sync'
+      'Dynamic Services & Firestore Sync',
+      'Multi-Page Studio & Audio Player',
+      'Initial Official Studio Launch'
     ];
 
+    const totalGroups = groups.length;
     listEl.innerHTML = groups.map((g, idx) => {
-      const verNum = `v2.${Math.max(5 - idx, 0)}`;
-      const title = releaseTitles[idx] || 'Studio System Updates';
+      const verMajor = 1 + Math.floor(((totalGroups - 1 - idx) / Math.max(totalGroups - 1, 1)) * 1.5);
+      const verNum = idx === 0 ? 'v2.5' : `v${(1 + ((totalGroups - 1 - idx) * 1.5 / Math.max(totalGroups - 1, 1))).toFixed(1)}`;
+      const title = releaseTitles[idx] || 'Studio Architecture & Features';
       const currentBadge = idx === 0
         ? `<span style="background: rgba(16, 185, 129, 0.16); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35); font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-left: 8px; text-transform: none; letter-spacing: 0;">Current</span>`
         : '';
@@ -256,17 +260,23 @@ document.addEventListener('DOMContentLoaded', () => {
   async function loadLiveGitHubChangelog() {
     renderChangelogItems(FALLBACK_CHANGELOG);
     try {
-      const res = await fetch('https://api.github.com/repos/shakyamtech/Prabhat-Maharjan-/commits?per_page=20');
+      const res = await fetch('https://api.github.com/repos/shakyamtech/Prabhat-Maharjan-/commits?per_page=100');
       if (!res.ok) return;
       const commits = await res.json();
       if (Array.isArray(commits) && commits.length > 0) {
+        const countEl = document.getElementById('about-total-updates');
+        if (countEl) countEl.textContent = `${commits.length}+`;
+
         const mapped = commits.map(c => {
           const d = new Date(c.commit.author.date);
+          let rawMsg = c.commit.message.split('\n')[0];
+          rawMsg = rawMsg.replace(/^(feat|fix|style|chore|refactor|docs)(\([^)]+\))?:\s*/i, '');
+          rawMsg = rawMsg.charAt(0).toUpperCase() + rawMsg.slice(1);
           return {
             sha: c.sha.slice(0, 7),
             dateOnly: d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
             timeOnly: d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
-            msg: c.commit.message.split('\n')[0]
+            msg: rawMsg
           };
         });
         renderChangelogItems(mapped);
