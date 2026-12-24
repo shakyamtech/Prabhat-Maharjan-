@@ -2016,24 +2016,70 @@
     </div>
   </div>
 
-  <!-- Modal: About App -->
+  <!-- Modal: About App (KhataPlus Auto-Scroll Credits & Changelog) -->
   <div class="modal-overlay" id="modal-about-app">
-    <div class="modal-box" style="max-width: 440px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-        <h3 style="font-size: 1.2rem; margin: 0;">About Studio CMS</h3>
+    <div class="modal-box" style="max-width: 500px; padding: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--admin-border); padding-bottom: 12px;">
+        <div>
+          <h3 style="font-size: 1.2rem; margin: 0;">About Studio CMS</h3>
+          <div style="font-size: 0.78rem; color: var(--admin-text-muted); margin-top: 2px;">v2.5 • <a href="https://prabhatmaharjan.com.np" target="_blank" style="color: var(--admin-gold); text-decoration: none;">prabhatmaharjan.com.np</a></div>
+        </div>
         <button type="button" class="btn-close-modal" style="background: none; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer;">&times;</button>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--admin-text-body);">
-        <div><strong>App:</strong> Prabhat Maharjan Studio CMS (v2.5)</div>
-        <div><strong>Official Domain:</strong> <a href="https://prabhatmaharjan.com.np" target="_blank" style="color: var(--admin-gold);">prabhatmaharjan.com.np</a></div>
-        <div><strong>Real-time Database:</strong> Firebase Cloud Firestore</div>
-        <div><strong>Media Storage:</strong> Cloudinary CDN &amp; Cloudflare Pages</div>
-        <div style="color: var(--admin-text-muted); font-size: 0.8rem; margin-top: 6px;">
-          Manage live bookings, concerts, audio tracks, photo gallery, services &amp; pricing, and live website themes in real time.
+
+      <div id="about-scroll-box" style="height: 300px; overflow-y: auto; padding-right: 8px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: auto;">
+        <div style="padding: 12px; border-radius: 10px; background: var(--admin-bg); border: 1px solid var(--admin-border);">
+          <div style="font-weight: 700; font-size: 0.85rem; color: var(--admin-gold); margin-bottom: 4px;">Studio Cloud Stack</div>
+          <div style="font-size: 0.8rem; color: var(--admin-text-body); line-height: 1.5;">
+            • Real-time Sync: <strong>Firebase Cloud Firestore</strong><br>
+            • Media CDN: <strong>Cloudinary (Audio &amp; Images)</strong><br>
+            • Hosting &amp; Edge: <strong>Cloudflare Pages + 301 Middleware</strong>
+          </div>
+        </div>
+
+        <div style="font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--admin-text-muted); margin-top: 4px;">GitHub Upgrades &amp; Changelog</div>
+
+        <div style="padding: 10px 12px; border-radius: 10px; border: 1px solid var(--admin-border); font-size: 0.8rem; color: var(--admin-text-body);">
+          <strong style="color: var(--admin-gold);">v2.5 (a3d0d25)</strong> — Top-Right Profile Dropdown with Quick Theme Dots, Settings, About App &amp; Exit.
+        </div>
+        <div style="padding: 10px 12px; border-radius: 10px; border: 1px solid var(--admin-border); font-size: 0.8rem; color: var(--admin-text-body);">
+          <strong style="color: var(--admin-gold);">v2.4 (9f32cf2)</strong> — Mobile Compact Responsive Layout (3-col Hero Stats, 2-col Service Cards &amp; Slots, 4-col Countdown).
+        </div>
+        <div style="padding: 10px 12px; border-radius: 10px; border: 1px solid var(--admin-border); font-size: 0.8rem; color: var(--admin-text-body);">
+          <strong style="color: var(--admin-gold);">v2.3 (5126af3)</strong> — Editorial Accent-Line Eyebrows, Clean Hero Portrait &amp; Centered Status Beacon Pulse.
+        </div>
+        <div style="padding: 10px 12px; border-radius: 10px; border: 1px solid var(--admin-border); font-size: 0.8rem; color: var(--admin-text-body);">
+          <strong style="color: var(--admin-gold);">v2.2 (d147f39)</strong> — Dynamic Theme-Matched Audio Visualizer Canvas &amp; Light Mode Player Polish.
+        </div>
+        <div style="padding: 10px 12px; border-radius: 10px; border: 1px solid var(--admin-border); font-size: 0.8rem; color: var(--admin-text-body);">
+          <strong style="color: var(--admin-gold);">v2.1 (fcd7df2)</strong> — 4 Live Switchable Themes (Bright Coral, Royal Pearl, Espresso, Midnight Gold) with Visual Preview Cards &amp; Active Tab Persistence.
+        </div>
+        <div style="padding: 10px 12px; border-radius: 10px; border: 1px solid var(--admin-border); font-size: 0.8rem; color: var(--admin-text-body);">
+          <strong style="color: var(--admin-gold);">v2.0 (07d99b0)</strong> — Sleek Monochrome Studio SVG Icons &amp; Scroll-Reveal / Counter Animations.
+        </div>
+        <div style="padding: 10px 12px; border-radius: 10px; border: 1px solid var(--admin-border); font-size: 0.8rem; color: var(--admin-text-body);">
+          <strong style="color: var(--admin-gold);">v1.9 (bb60551)</strong> — Cloudflare Edge Middleware for Automatic 301 Redirect from pages.dev to prabhatmaharjan.com.np.
+        </div>
+        <div style="padding: 10px 12px; border-radius: 10px; border: 1px solid var(--admin-border); font-size: 0.8rem; color: var(--admin-text-body);">
+          <strong style="color: var(--admin-gold);">v1.8 (7b31c7a)</strong> — Sticky Appointment Summary Sidebar &amp; Live Summary Sync.
+        </div>
+        <div style="padding: 10px 12px; border-radius: 10px; border: 1px solid var(--admin-border); font-size: 0.8rem; color: var(--admin-text-body);">
+          <strong style="color: var(--admin-gold);">v1.7 (1c0c4f7)</strong> — Cloudinary Unsigned Cloud Upload Integration for MP3 Audio, Cover Art &amp; Gallery Photos.
+        </div>
+        <div style="padding: 10px 12px; border-radius: 10px; border: 1px solid var(--admin-border); font-size: 0.8rem; color: var(--admin-text-body);">
+          <strong style="color: var(--admin-gold);">v1.6 (b47c9f9)</strong> — Dynamic Services &amp; Pricing Card Manager in Admin with Real-Time Firestore Sync.
+        </div>
+
+        <div style="margin-top: 8px; padding: 16px; border-radius: 12px; text-align: center; background: var(--admin-bg); border: 1px dashed var(--admin-gold);">
+          <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--admin-text-muted); margin-bottom: 4px;">Crafted &amp; Engineered</div>
+          <div style="font-size: 1rem; font-weight: 800; color: var(--admin-gold);">Developed by Mahesh Shakya</div>
+          <div style="font-size: 0.76rem; color: var(--admin-text-muted); margin-top: 2px;">© 2026 Prabhat Maharjan Official Studio</div>
         </div>
       </div>
-      <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
-        <button type="button" class="btn btn-primary btn-close-modal">Close</button>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--admin-border);">
+        <span style="font-size: 0.74rem; color: var(--admin-text-muted);">Hover to pause auto-scroll</span>
+        <button type="button" class="btn btn-primary btn-sm btn-close-modal">Close</button>
       </div>
     </div>
   </div>
@@ -2050,6 +2096,6 @@
   <script src="js/firebase-upload.js?v=20261122c"></script>
   <script src="js/firebase-db.js?v=20261122c"></script>
   <script src="js/cms-store.js?v=20261224a"></script>
-  <script src="js/admin.js?v=20261224p"></script>
+  <script src="js/admin.js?v=20261224q"></script>
 </body>
 </html>

@@ -180,11 +180,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  let aboutScrollTimer = null;
+  let aboutScrollPaused = false;
+  const aboutScrollBox = document.getElementById('about-scroll-box');
+  if (aboutScrollBox) {
+    aboutScrollBox.addEventListener('mouseenter', () => { aboutScrollPaused = true; });
+    aboutScrollBox.addEventListener('mouseleave', () => { aboutScrollPaused = false; });
+    aboutScrollBox.addEventListener('touchstart', () => { aboutScrollPaused = true; }, { passive: true });
+    aboutScrollBox.addEventListener('touchend', () => { aboutScrollPaused = false; }, { passive: true });
+  }
+
+  function startAboutAutoScroll() {
+    if (!aboutScrollBox) return;
+    if (aboutScrollTimer) clearInterval(aboutScrollTimer);
+    aboutScrollBox.scrollTop = 0;
+    aboutScrollPaused = false;
+
+    aboutScrollTimer = setInterval(() => {
+      const aboutModal = document.getElementById('modal-about-app');
+      if (!aboutModal || !aboutModal.classList.contains('open')) {
+        clearInterval(aboutScrollTimer);
+        aboutScrollTimer = null;
+        return;
+      }
+      if (!aboutScrollPaused) {
+        if (aboutScrollBox.scrollTop + aboutScrollBox.clientHeight < aboutScrollBox.scrollHeight - 1) {
+          aboutScrollBox.scrollTop += 1;
+        } else {
+          clearInterval(aboutScrollTimer);
+          aboutScrollTimer = null;
+        }
+      }
+    }, 35);
+  }
+
   if (ddAboutApp) {
     ddAboutApp.addEventListener('click', () => {
       if (profileDropdown) profileDropdown.classList.remove('open');
       const aboutModal = document.getElementById('modal-about-app');
-      if (aboutModal) aboutModal.classList.add('open');
+      if (aboutModal) {
+        aboutModal.classList.add('open');
+        startAboutAutoScroll();
+      }
     });
   }
 
