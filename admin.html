@@ -181,6 +181,133 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     }
 
+    /* Two-Column Settings & Visual Theme Cards */
+    .settings-two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .settings-panel-card {
+      background: var(--admin-surface);
+      border: 1px solid var(--admin-border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .theme-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .theme-preview-card {
+      border: 2px solid var(--admin-border);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      background: var(--admin-bg);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .theme-preview-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--admin-gold);
+    }
+
+    .theme-preview-card.active {
+      border-color: var(--admin-gold);
+      box-shadow: 0 0 0 3px rgba(232, 80, 40, 0.18);
+    }
+
+    .theme-mini-mockup {
+      height: 86px;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(128, 128, 128, 0.18);
+    }
+
+    .theme-mini-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .theme-mini-dot {
+      width: 24px;
+      height: 6px;
+      border-radius: 4px;
+    }
+
+    .theme-mini-pill {
+      width: 22px;
+      height: 8px;
+      border-radius: 99px;
+    }
+
+    .theme-mini-card {
+      border-radius: 6px;
+      padding: 7px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .theme-card-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--admin-text);
+    }
+
+    .theme-card-desc {
+      font-size: 0.76rem;
+      color: var(--admin-text-muted);
+      line-height: 1.35;
+    }
+
+    .theme-status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--admin-text-muted);
+      white-space: nowrap;
+    }
+
+    .theme-preview-card.active .theme-status-pill {
+      background: var(--admin-gold);
+      color: #ffffff;
+    }
+
+    @media (max-width: 1024px) {
+      .settings-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .theme-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -1226,66 +1353,142 @@
             <div class="panel-header">
               <div>
                 <h2 class="panel-title">Studio & Global Website Settings</h2>
-                <p style="color: #94a3b8; font-size: 0.9rem; margin: 0;">Configure studio contact numbers, social media profiles, and admin security.</p>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin: 0;">Choose your live website theme, studio contact details, social profiles, and admin security.</p>
               </div>
             </div>
 
-            <div style="background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; padding: 32px; max-width: 740px;">
-              <form id="settings-form">
-                <h3 style="color: var(--admin-gold); font-size: 1.15rem; margin-top: 0; margin-bottom: 12px;">Website Theme & Appearance</h3>
-                <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 16px;">Choose the live color theme for your public website. Changes sync immediately across all visitors.</p>
+            <div class="settings-two-col">
+              <!-- Column 1: Visual Website Theme Cards -->
+              <div class="settings-panel-card">
+                <h3 style="color: var(--admin-gold); font-size: 1.15rem; margin-top: 0; margin-bottom: 6px;">Website Theme &amp; Appearance</h3>
+                <p style="color: var(--admin-text-muted); font-size: 0.85rem; margin: 0;">Click any theme card below to preview &amp; apply it immediately to both the live website and Admin Panel.</p>
 
-                <div class="form-group" style="margin-bottom: 28px;">
-                  <label for="set-theme">Active Website Theme</label>
-                  <select id="set-theme" class="form-control" style="font-weight: 600;">
-                    <option value="bright-coral">☀️ Bright Studio (Warm Cream &amp; Vibrant Coral) — Recommended</option>
-                    <option value="ivory-gold">💎 Royal Sapphire &amp; Pearl (Crisp White &amp; Blue)</option>
-                    <option value="espresso-coral">🎙️ Espresso Editorial (Warm Dark Roast &amp; Coral)</option>
-                    <option value="midnight-gold">🌙 Midnight Gold (Classic Dark Studio)</option>
-                  </select>
+                <input type="hidden" id="set-theme" value="bright-coral">
+
+                <div class="theme-cards-grid" id="theme-cards-grid">
+                  <!-- Theme 1: Bright Coral -->
+                  <button type="button" class="theme-preview-card" data-theme-value="bright-coral">
+                    <div class="theme-mini-mockup" style="background: #faf7f2;">
+                      <div class="theme-mini-nav">
+                        <span class="theme-mini-dot" style="background: #1a1412;"></span>
+                        <span class="theme-mini-pill" style="background: #e85028;"></span>
+                      </div>
+                      <div class="theme-mini-card" style="background: #ffffff; border: 1px solid rgba(26,20,18,0.1);">
+                        <span style="width: 45%; height: 6px; border-radius: 3px; background: #1a1412; display: block;"></span>
+                        <span style="width: 18px; height: 10px; border-radius: 4px; background: #e85028; display: block;"></span>
+                      </div>
+                    </div>
+                    <div class="theme-card-meta">
+                      <span class="theme-card-title">☀️ Bright Coral</span>
+                      <span class="theme-status-pill">Apply</span>
+                    </div>
+                    <div class="theme-card-desc">Warm Cream background with Vibrant Coral accents &amp; crisp dark text.</div>
+                  </button>
+
+                  <!-- Theme 2: Royal Sapphire -->
+                  <button type="button" class="theme-preview-card" data-theme-value="ivory-gold">
+                    <div class="theme-mini-mockup" style="background: #f8fafc;">
+                      <div class="theme-mini-nav">
+                        <span class="theme-mini-dot" style="background: #0f172a;"></span>
+                        <span class="theme-mini-pill" style="background: #2563eb;"></span>
+                      </div>
+                      <div class="theme-mini-card" style="background: #ffffff; border: 1px solid rgba(15,23,42,0.1);">
+                        <span style="width: 45%; height: 6px; border-radius: 3px; background: #0f172a; display: block;"></span>
+                        <span style="width: 18px; height: 10px; border-radius: 4px; background: #2563eb; display: block;"></span>
+                      </div>
+                    </div>
+                    <div class="theme-card-meta">
+                      <span class="theme-card-title">💎 Royal Pearl</span>
+                      <span class="theme-status-pill">Apply</span>
+                    </div>
+                    <div class="theme-card-desc">Clean Pearl White background with Royal Blue accents &amp; high contrast.</div>
+                  </button>
+
+                  <!-- Theme 3: Espresso Editorial -->
+                  <button type="button" class="theme-preview-card" data-theme-value="espresso-coral">
+                    <div class="theme-mini-mockup" style="background: #180d0c;">
+                      <div class="theme-mini-nav">
+                        <span class="theme-mini-dot" style="background: #f5f0e8;"></span>
+                        <span class="theme-mini-pill" style="background: #ea522b;"></span>
+                      </div>
+                      <div class="theme-mini-card" style="background: #281614; border: 1px solid rgba(245,240,232,0.12);">
+                        <span style="width: 45%; height: 6px; border-radius: 3px; background: #f5f0e8; display: block;"></span>
+                        <span style="width: 18px; height: 10px; border-radius: 4px; background: #ea522b; display: block;"></span>
+                      </div>
+                    </div>
+                    <div class="theme-card-meta">
+                      <span class="theme-card-title">🎙️ Espresso</span>
+                      <span class="theme-status-pill">Apply</span>
+                    </div>
+                    <div class="theme-card-desc">Warm Espresso Dark Roast with Terracotta Coral &amp; Cream highlights.</div>
+                  </button>
+
+                  <!-- Theme 4: Midnight Gold -->
+                  <button type="button" class="theme-preview-card" data-theme-value="midnight-gold">
+                    <div class="theme-mini-mockup" style="background: #07080c;">
+                      <div class="theme-mini-nav">
+                        <span class="theme-mini-dot" style="background: #f8fafc;"></span>
+                        <span class="theme-mini-pill" style="background: #f59e0b;"></span>
+                      </div>
+                      <div class="theme-mini-card" style="background: #13131f; border: 1px solid rgba(255,255,255,0.1);">
+                        <span style="width: 45%; height: 6px; border-radius: 3px; background: #f8fafc; display: block;"></span>
+                        <span style="width: 18px; height: 10px; border-radius: 4px; background: #f59e0b; display: block;"></span>
+                      </div>
+                    </div>
+                    <div class="theme-card-meta">
+                      <span class="theme-card-title">🌙 Midnight Gold</span>
+                      <span class="theme-status-pill">Apply</span>
+                    </div>
+                    <div class="theme-card-desc">Classic Obsidian Dark Studio look with Amber Gold accents.</div>
+                  </button>
                 </div>
+              </div>
 
-                <h3 style="color: var(--admin-gold); font-size: 1.15rem; margin-top: 0; margin-bottom: 18px;">WhatsApp & Studio Contact</h3>
+              <!-- Column 2: Contact, Socials & Security -->
+              <div class="settings-panel-card">
+                <form id="settings-form">
+                  <h3 style="color: var(--admin-gold); font-size: 1.15rem; margin-top: 0; margin-bottom: 16px;">WhatsApp &amp; Studio Contact</h3>
 
-                <div class="form-group">
-                  <label for="set-whatsapp">WhatsApp Mobile Number (Direct Booking Target)</label>
-                  <input type="text" id="set-whatsapp" class="form-control" placeholder="9779840515079" required>
-                  <small style="color: #64748b; margin-top: 4px; display: block;">Include country code without '+' or spaces (e.g., 9779841234567).</small>
-                </div>
+                  <div class="form-group">
+                    <label for="set-whatsapp">WhatsApp Mobile Number (Direct Booking Target)</label>
+                    <input type="text" id="set-whatsapp" class="form-control" placeholder="9779840515079" required>
+                    <small style="color: var(--admin-text-muted); margin-top: 4px; display: block;">Include country code without '+' or spaces (e.g., 9779841234567).</small>
+                  </div>
 
-                <div class="form-group">
-                  <label for="set-email">Official Studio Email</label>
-                  <input type="email" id="set-email" class="form-control" placeholder="prabhatmaharjan97@gmail.com" required>
-                </div>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                      <label for="set-email">Official Studio Email</label>
+                      <input type="email" id="set-email" class="form-control" placeholder="prabhatmaharjan97@gmail.com" required>
+                    </div>
 
-                <div class="form-group">
-                  <label for="set-address">Studio Location / Physical Address</label>
-                  <input type="text" id="set-address" class="form-control" placeholder="Sound Studio, Patan, Kathmandu, Nepal">
-                </div>
+                    <div class="form-group">
+                      <label for="set-pin">Admin Password / PIN</label>
+                      <input type="password" id="set-pin" class="form-control" placeholder="New password (optional)">
+                    </div>
+                  </div>
 
-                <h3 style="color: var(--admin-gold); font-size: 1.15rem; margin: 28px 0 18px;">Social Profiles</h3>
+                  <div class="form-group">
+                    <label for="set-address">Studio Location / Physical Address</label>
+                    <input type="text" id="set-address" class="form-control" placeholder="Sound Studio, Patan, Kathmandu, Nepal">
+                  </div>
 
-                <div class="form-group">
-                  <label for="set-instagram">Instagram Profile URL</label>
-                  <input type="url" id="set-instagram" class="form-control" placeholder="https://www.instagram.com/maharjan.prabhat/">
-                </div>
+                  <h3 style="color: var(--admin-gold); font-size: 1.15rem; margin: 22px 0 14px;">Social Profiles</h3>
 
-                <div class="form-group">
-                  <label for="set-youtube">YouTube Channel URL</label>
-                  <input type="url" id="set-youtube" class="form-control" placeholder="https://www.youtube.com/channel/UC5GVgl4vYWJJbNpOG7TTtnA">
-                </div>
+                  <div class="form-group">
+                    <label for="set-instagram">Instagram Profile URL</label>
+                    <input type="url" id="set-instagram" class="form-control" placeholder="https://www.instagram.com/maharjan.prabhat/">
+                  </div>
 
-                <h3 style="color: var(--admin-gold); font-size: 1.15rem; margin: 28px 0 18px;">Security & Password</h3>
+                  <div class="form-group">
+                    <label for="set-youtube">YouTube Channel URL</label>
+                    <input type="url" id="set-youtube" class="form-control" placeholder="https://www.youtube.com/channel/UC5GVgl4vYWJJbNpOG7TTtnA">
+                  </div>
 
-                <div class="form-group">
-                  <label for="set-pin">Admin Password / Access PIN</label>
-                  <input type="password" id="set-pin" class="form-control" placeholder="Enter new Admin Password">
-                </div>
-
-                <div style="display: flex; gap: 14px; margin-top: 28px;">
-                  <button type="submit" class="btn btn-primary">Save Studio Settings</button>
-                </div>
-              </form>
+                  <div style="display: flex; gap: 14px; margin-top: 22px;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Save Studio Settings</button>
+                  </div>
+                </form>
+              </div>
             </div>
           </section>
 

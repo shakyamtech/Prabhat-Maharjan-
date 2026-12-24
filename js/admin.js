@@ -6,22 +6,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const store = window.cmsStore;
 
   function applyAdminTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme || 'bright-coral');
+    const activeTheme = theme || 'bright-coral';
+    document.documentElement.setAttribute('data-theme', activeTheme);
+    const themeEl = document.getElementById('set-theme');
+    if (themeEl) themeEl.value = activeTheme;
+
+    document.querySelectorAll('.theme-preview-card').forEach(card => {
+      const isMatch = card.getAttribute('data-theme-value') === activeTheme;
+      card.classList.toggle('active', isMatch);
+      const pill = card.querySelector('.theme-status-pill');
+      if (pill) pill.textContent = isMatch ? '✓ Active' : 'Apply';
+    });
   }
   applyAdminTheme(store.getSettings().websiteTheme);
   window.addEventListener('cms:settings-updated', (e) => {
     const s = (e && e.detail) ? e.detail : store.getSettings();
     applyAdminTheme(s.websiteTheme);
-    const themeEl = document.getElementById('set-theme');
-    if (themeEl) themeEl.value = s.websiteTheme || 'bright-coral';
   });
 
-  const themeSelectEl = document.getElementById('set-theme');
-  if (themeSelectEl) {
-    themeSelectEl.addEventListener('change', (e) => {
-      applyAdminTheme(e.target.value);
+  document.querySelectorAll('.theme-preview-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const selectedTheme = card.getAttribute('data-theme-value');
+      if (!selectedTheme) return;
+      applyAdminTheme(selectedTheme);
+      store.updateSettings({ websiteTheme: selectedTheme });
+      showToast('Theme applied & synced live!');
     });
-  }
+  });
 
   // DOM Elements
   const authScreen = document.getElementById('auth-screen');
@@ -963,8 +974,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6. SETTINGS
   function loadSettings() {
     const s = store.getSettings();
-    const themeEl = document.getElementById('set-theme');
-    if (themeEl) themeEl.value = s.websiteTheme || 'bright-coral';
+    applyAdminTheme(s.websiteTheme || 'bright-coral');
     document.getElementById('set-whatsapp').value = s.whatsappNumber || '9779840515079';
     document.getElementById('set-email').value = s.studioEmail || 'prabhatmaharjan97@gmail.com';
     document.getElementById('set-address').value = s.studioAddress || '';
