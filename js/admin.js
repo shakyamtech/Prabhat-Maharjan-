@@ -945,6 +945,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6. SETTINGS
   function loadSettings() {
     const s = store.getSettings();
+    const themeEl = document.getElementById('set-theme');
+    if (themeEl) themeEl.value = s.websiteTheme || 'bright-coral';
     document.getElementById('set-whatsapp').value = s.whatsappNumber || '9779840515079';
     document.getElementById('set-email').value = s.studioEmail || 'prabhatmaharjan97@gmail.com';
     document.getElementById('set-address').value = s.studioAddress || '';
@@ -955,8 +957,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('settings-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const pin = document.getElementById('set-pin').value.trim();
+    const themeEl = document.getElementById('set-theme');
 
     const updated = {
+      websiteTheme: themeEl ? themeEl.value : 'bright-coral',
       whatsappNumber: document.getElementById('set-whatsapp').value.trim().replace(/[^0-9]/g, ''),
       studioEmail: document.getElementById('set-email').value.trim(),
       studioAddress: document.getElementById('set-address').value.trim(),

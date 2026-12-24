@@ -18,11 +18,25 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* --------------------------------------------------------------------------
-   SETTINGS SYNCHRONIZATION (CMS STORE -> FRONTEND)
+   SETTINGS & THEME SYNCHRONIZATION (CMS STORE -> FRONTEND)
 -------------------------------------------------------------------------- */
+(function applyInitialTheme() {
+  try {
+    const raw = localStorage.getItem('prabhat_cms_settings');
+    const parsed = raw ? JSON.parse(raw) : null;
+    const theme = (parsed && parsed.websiteTheme) ? parsed.websiteTheme : 'bright-coral';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'bright-coral');
+  }
+})();
+
 function initSettingsSync() {
   if (!window.cmsStore || !window.cmsStore.getSettings) return;
   const s = window.cmsStore.getSettings();
+
+  // Apply Live Website Theme
+  document.documentElement.setAttribute('data-theme', s.websiteTheme || 'bright-coral');
 
   // Sync Instagram links
   if (s.instagramUrl) {
@@ -46,6 +60,8 @@ function initSettingsSync() {
     });
   }
 }
+
+window.addEventListener('cms:settings-updated', initSettingsSync);
 
 /* --------------------------------------------------------------------------
    NAVBAR & ACTIVE LINK HIGHLIGHTING
@@ -543,24 +559,33 @@ function showToast(message) {
 }
 
 /* --------------------------------------------------------------------------
-   SCROLL REVEAL ANIMATIONS
+   SCROLL REVEAL & MOTION ANIMATIONS (PARABAR-INSPIRED FLUID MOTION)
 -------------------------------------------------------------------------- */
 function initScrollAnimations() {
+  const animatedTargets = document.querySelectorAll(
+    '.section-header, .talent-card, .studio-card, .service-select-card, .show-item-card, .insta-card, .faq-item, .hero-floating-badge, .countdown-banner, .player-wrapper, .booking-card, .booking-summary-sidebar'
+  );
+
+  animatedTargets.forEach((el, idx) => {
+    el.classList.add('anim-reveal');
+    el.style.transitionDelay = `${Math.min((idx % 4) * 75, 225)}ms`;
+  });
+
   const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: 0.08,
+    rootMargin: '0px 0px -30px 0px'
   };
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+        entry.target.classList.add('visible', 'anim-in');
         observer.unobserve(entry.target);
       }
     });
   }, observerOptions);
 
-  document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+  document.querySelectorAll('.reveal-on-scroll, .anim-reveal').forEach(el => {
     observer.observe(el);
   });
 }

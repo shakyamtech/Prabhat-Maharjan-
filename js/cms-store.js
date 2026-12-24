@@ -71,6 +71,7 @@ const DEFAULT_SETTINGS = {
   studioAddress: 'Prabhat Maharjan Sound Studio, Patan, Kathmandu, Nepal',
   instagramUrl: 'https://www.instagram.com/maharjan.prabhat/',
   youtubeUrl: 'https://www.youtube.com/channel/UC5GVgl4vYWJJbNpOG7TTtnA',
+  websiteTheme: 'bright-coral',
   adminPin: 'studio@2026'
 };
 
@@ -369,6 +370,15 @@ class CMSStore {
         }
       });
 
+      // 6. Real-time Settings (including Website Theme) listener
+      window.firebaseSync.listenCollection('settings', (cloudSettings) => {
+        if (Array.isArray(cloudSettings) && cloudSettings.length > 0 && cloudSettings[0]) {
+          const merged = { ...DEFAULT_SETTINGS, ...cloudSettings[0] };
+          localStorage.setItem(CMS_STORAGE_KEYS.SETTINGS, JSON.stringify(merged));
+          window.dispatchEvent(new CustomEvent('cms:settings-updated', { detail: merged }));
+        }
+      });
+
       // Seed cloud data if first time
       const cloudTracks = await window.firebaseSync.loadCollection('tracks');
       if (!cloudTracks || cloudTracks.length === 0) {
@@ -476,6 +486,8 @@ class CMSStore {
     const current = this.getSettings();
     const updated = { ...current, ...newSettings };
     localStorage.setItem(CMS_STORAGE_KEYS.SETTINGS, JSON.stringify(updated));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('settings', [updated]);
+    window.dispatchEvent(new CustomEvent('cms:settings-updated', { detail: updated }));
     return updated;
   }
 

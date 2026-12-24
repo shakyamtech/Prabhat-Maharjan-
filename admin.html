@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Studio CMS">
   <link rel="apple-touch-icon" href="assets/images/hero-artist.jpg">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261224a">
   <style>
     /* ==========================================================================
        ADMIN SIDEBAR & MODERN SAAS DASHBOARD STYLES
@@ -1083,6 +1083,19 @@
 
             <div style="background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; padding: 32px; max-width: 740px;">
               <form id="settings-form">
+                <h3 style="color: var(--admin-gold); font-size: 1.15rem; margin-top: 0; margin-bottom: 12px;">Website Theme & Appearance</h3>
+                <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 16px;">Choose the live color theme for your public website. Changes sync immediately across all visitors.</p>
+
+                <div class="form-group" style="margin-bottom: 28px;">
+                  <label for="set-theme">Active Website Theme</label>
+                  <select id="set-theme" class="form-control" style="font-weight: 600;">
+                    <option value="bright-coral">☀️ Bright Studio (Warm Cream &amp; Vibrant Coral) — Recommended</option>
+                    <option value="ivory-gold">✨ Ivory Daylight (Crisp Pearl White &amp; Royal Gold)</option>
+                    <option value="espresso-coral">🎙️ Espresso Editorial (Warm Dark Roast &amp; Coral)</option>
+                    <option value="midnight-gold">🌙 Midnight Gold (Classic Dark Studio)</option>
+                  </select>
+                </div>
+
                 <h3 style="color: var(--admin-gold); font-size: 1.15rem; margin-top: 0; margin-bottom: 18px;">WhatsApp & Studio Contact</h3>
 
                 <div class="form-group">
@@ -1455,7 +1468,7 @@
   <script src="js/cloudinary-upload.js?v=20261202a"></script>
   <script src="js/firebase-upload.js?v=20261122c"></script>
   <script src="js/firebase-db.js?v=20261122c"></script>
-  <script src="js/cms-store.js?v=20261122c"></script>
-  <script src="js/admin.js?v=20261202a"></script>
+  <script src="js/cms-store.js?v=20261224a"></script>
+  <script src="js/admin.js?v=20261224a"></script>
 </body>
 </html>
