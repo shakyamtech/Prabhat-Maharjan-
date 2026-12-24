@@ -293,6 +293,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (aboutScrollTimer) clearInterval(aboutScrollTimer);
     aboutScrollBox.scrollTop = 0;
     aboutScrollPaused = false;
+    let direction = 1;
+    let edgePauseTicks = 0;
 
     aboutScrollTimer = setInterval(() => {
       const aboutModal = document.getElementById('modal-about-app');
@@ -301,12 +303,26 @@ document.addEventListener('DOMContentLoaded', () => {
         aboutScrollTimer = null;
         return;
       }
-      if (!aboutScrollPaused) {
+      if (aboutScrollPaused) return;
+
+      if (edgePauseTicks > 0) {
+        edgePauseTicks--;
+        return;
+      }
+
+      if (direction === 1) {
         if (aboutScrollBox.scrollTop + aboutScrollBox.clientHeight < aboutScrollBox.scrollHeight - 1) {
           aboutScrollBox.scrollTop += 1;
         } else {
-          clearInterval(aboutScrollTimer);
-          aboutScrollTimer = null;
+          direction = -1;
+          edgePauseTicks = 35; // ~1.2s pause at bottom
+        }
+      } else {
+        if (aboutScrollBox.scrollTop > 0) {
+          aboutScrollBox.scrollTop -= 1;
+        } else {
+          direction = 1;
+          edgePauseTicks = 25; // ~0.9s pause at top
         }
       }
     }, 35);
