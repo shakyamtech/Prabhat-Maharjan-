@@ -158,22 +158,34 @@ document.addEventListener('DOMContentLoaded', () => {
   if (sidebarClose) sidebarClose.addEventListener('click', closeSidebar);
   if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeSidebar);
 
-  // Tab Switching
+  // Tab Switching (with Refresh Persistence)
+  function activateAdminTab(targetId) {
+    if (!targetId) return;
+    const targetBtn = document.querySelector(`.sidebar-nav-item[data-tab="${targetId}"]`);
+    const targetPane = document.getElementById(targetId);
+    if (!targetBtn || !targetPane) return;
+
+    navItems.forEach(b => b.classList.remove('active'));
+    tabPanes.forEach(p => p.classList.remove('active'));
+
+    targetBtn.classList.add('active');
+    targetPane.classList.add('active');
+
+    const navTextEl = targetBtn.querySelector('.nav-text');
+    if (currentTabTitle && navTextEl) {
+      currentTabTitle.textContent = navTextEl.textContent.trim();
+    }
+
+    try {
+      sessionStorage.setItem('prabhat_admin_active_tab', targetId);
+      history.replaceState(null, '', `#${targetId}`);
+    } catch (e) {}
+  }
+
   navItems.forEach(btn => {
     btn.addEventListener('click', () => {
-      navItems.forEach(b => b.classList.remove('active'));
-      tabPanes.forEach(p => p.classList.remove('active'));
-
-      btn.classList.add('active');
       const targetId = btn.getAttribute('data-tab');
-      const targetPane = document.getElementById(targetId);
-      if (targetPane) targetPane.classList.add('active');
-
-      // Update Topbar Title
-      const navTextEl = btn.querySelector('.nav-text');
-      if (currentTabTitle && navTextEl) {
-        currentTabTitle.textContent = navTextEl.textContent.trim();
-      }
+      activateAdminTab(targetId);
 
       // Close mobile drawer after selection
       if (window.innerWidth <= 992) {
@@ -181,6 +193,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Restore last active tab on refresh
+  const savedHashTab = window.location.hash ? window.location.hash.replace('#', '') : '';
+  const savedSessionTab = sessionStorage.getItem('prabhat_admin_active_tab');
+  const initialTab = savedHashTab || savedSessionTab;
+  if (initialTab && document.getElementById(initialTab)) {
+    activateAdminTab(initialTab);
+  }
 
   // Modal Handlers
   function setupModals() {
