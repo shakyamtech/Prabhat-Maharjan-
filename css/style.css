@@ -2686,24 +2686,57 @@ textarea.custom-input {
   }
 
   .section {
-    padding-top: 70px;
-    padding-bottom: 70px;
+    padding-top: 54px;
+    padding-bottom: 54px;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .hero-section {
+    padding-top: 105px;
+    padding-bottom: 48px;
   }
 
   .hero-stats-strip {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 14px 10px;
   }
 
   .stat-item {
-    border-right: none;
-    border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: 12px;
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: none;
+    padding-right: 6px;
+    padding-bottom: 0;
   }
 
   .stat-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .stat-number {
+    font-size: 1.35rem;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+  }
+
+  .talents-grid {
+    gap: 16px;
+  }
+
+  .talent-img-box {
+    height: 160px;
+  }
+
+  .talent-info {
+    padding: 16px;
   }
 
   .floating-badge-top {
@@ -2715,7 +2748,36 @@ textarea.custom-input {
   }
 
   .service-cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .service-select-card {
+    padding: 14px 12px;
+  }
+
+  .service-name {
+    font-size: 0.88rem;
+  }
+
+  .service-desc-snippet {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  .slots-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .slot-btn {
+    padding: 10px 8px;
+    font-size: 0.78rem;
+  }
+
+  .booking-card,
+  .booking-summary-sidebar {
+    padding: 22px 16px;
   }
 
   .datetime-selection-row {
@@ -2728,19 +2790,39 @@ textarea.custom-input {
 
   .faq-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .countdown-banner {
     flex-direction: column;
     text-align: center;
+    padding: 20px 16px;
+    gap: 16px;
   }
 
   .cd-banner-info {
     flex-direction: column;
   }
 
+  .cd-timer-boxes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+  }
+
+  .cd-box {
+    min-width: 0;
+    padding: 10px 6px;
+  }
+
+  .cd-val {
+    font-size: 1.25rem;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   /* Audio Player Mobile Optimization */
