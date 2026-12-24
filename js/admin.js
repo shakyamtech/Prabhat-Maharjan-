@@ -193,30 +193,49 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const FALLBACK_CHANGELOG = [
-    { sha: 'b97ca6c', date: 'Dec 24, 2026 • 03:55 PM', msg: 'Added exact commit date & time stamps to About App changelog.' },
-    { sha: 'e085d6b', date: 'Dec 24, 2026 • 03:51 PM', msg: 'Replaced sidebar user footer with clickable App Version card.' },
-    { sha: 'a3d0d25', date: 'Dec 24, 2026 • 03:47 PM', msg: 'Top-Right Profile Menu (Settings, Quick Theme dots, About App, Exit).' },
-    { sha: '9f32cf2', date: 'Dec 24, 2026 • 03:45 PM', msg: 'Mobile Compact Responsive Layout (3-col Hero Stats, 2-col Services & Slots, 4-col Countdown).' },
-    { sha: '5126af3', date: 'Dec 24, 2026 • 03:42 PM', msg: 'Editorial Accent-Line Eyebrows, Clean Hero Portrait & Centered Status Beacon.' },
-    { sha: 'd147f39', date: 'Dec 24, 2026 • 03:31 PM', msg: 'Dynamic Theme-Matched Audio Visualizer Canvas & Light Mode Player Polish.' },
-    { sha: 'fcd7df2', date: 'Dec 24, 2026 • 03:24 PM', msg: '4 Live Switchable Themes with Visual Preview Cards & Active Tab Memory.' },
-    { sha: '07d99b0', date: 'Dec 12, 2026 • 09:06 PM', msg: 'Monochrome Studio SVG Icons & Scroll-Reveal / Counter Animations.' },
-    { sha: 'bb60551', date: 'Dec 11, 2026 • 05:44 PM', msg: 'Cloudflare Edge Middleware for 301 Redirect (pages.dev → prabhatmaharjan.com.np).' },
-    { sha: '7b31c7a', date: 'Dec 02, 2026 • 07:49 AM', msg: 'Sticky Appointment Summary Sidebar & Live Summary Sync.' },
-    { sha: '1c0c4f7', date: 'Dec 02, 2026 • 07:26 AM', msg: 'Cloudinary Unsigned Cloud Upload for MP3 Audio, Cover Art & Gallery Photos.' },
-    { sha: 'b47c9f9', date: 'Nov 22, 2026 • 09:48 AM', msg: 'Dynamic Services & Pricing Card Manager with Real-Time Firestore Sync.' }
+    { sha: '89c92ab', dateOnly: 'Dec 24, 2026', timeOnly: '03:56 PM', msg: 'Upgraded About App modal with 4-box stats strip & live GitHub sync.' },
+    { sha: 'e085d6b', dateOnly: 'Dec 24, 2026', timeOnly: '03:51 PM', msg: 'Replaced sidebar user footer with clickable App Version card.' },
+    { sha: 'a3d0d25', dateOnly: 'Dec 24, 2026', timeOnly: '03:47 PM', msg: 'Top-Right Profile Menu (Settings, Quick Theme dots, About App, Exit).' },
+    { sha: '9f32cf2', dateOnly: 'Dec 24, 2026', timeOnly: '03:45 PM', msg: 'Mobile Compact Responsive Layout (3-col Hero Stats, 2-col Services & Slots, 4-col Countdown).' },
+    { sha: '5126af3', dateOnly: 'Dec 24, 2026', timeOnly: '03:42 PM', msg: 'Editorial Accent-Line Eyebrows, Clean Hero Portrait & Centered Status Beacon.' },
+    { sha: 'd147f39', dateOnly: 'Dec 24, 2026', timeOnly: '03:31 PM', msg: 'Dynamic Theme-Matched Audio Visualizer Canvas & Light Mode Player Polish.' },
+    { sha: 'fcd7df2', dateOnly: 'Dec 24, 2026', timeOnly: '03:24 PM', msg: '4 Live Switchable Themes with Visual Preview Cards & Active Tab Memory.' },
+    { sha: '07d99b0', dateOnly: 'Dec 12, 2026', timeOnly: '09:06 PM', msg: 'Monochrome Studio SVG Icons & Scroll-Reveal / Counter Animations.' },
+    { sha: 'bb60551', dateOnly: 'Dec 11, 2026', timeOnly: '05:44 PM', msg: 'Cloudflare Edge Middleware for 301 Redirect (pages.dev → prabhatmaharjan.com.np).' },
+    { sha: '7b31c7a', dateOnly: 'Dec 02, 2026', timeOnly: '07:49 AM', msg: 'Sticky Appointment Summary Sidebar & Live Summary Sync.' },
+    { sha: '1c0c4f7', dateOnly: 'Dec 02, 2026', timeOnly: '07:26 AM', msg: 'Cloudinary Unsigned Cloud Upload for MP3 Audio, Cover Art & Gallery Photos.' },
+    { sha: 'b47c9f9', dateOnly: 'Nov 22, 2026', timeOnly: '09:48 AM', msg: 'Dynamic Services & Pricing Card Manager with Real-Time Firestore Sync.' }
   ];
 
   function renderChangelogItems(items) {
     const listEl = document.getElementById('about-changelog-list');
     if (!listEl) return;
-    listEl.innerHTML = items.map(item => `
-      <div style="padding: 10px 12px; border-radius: 10px; border: 1px solid var(--admin-border); font-size: 0.8rem; color: var(--admin-text-body);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-          <strong style="color: var(--admin-gold);">${item.sha}</strong>
-          <span style="font-size: 0.72rem; color: var(--admin-text-muted);">${item.date}</span>
+
+    // Group items by Date so each date appears only ONCE as a header
+    const groups = [];
+    const groupMap = {};
+    items.forEach(item => {
+      if (!groupMap[item.dateOnly]) {
+        groupMap[item.dateOnly] = [];
+        groups.push({ date: item.dateOnly, entries: groupMap[item.dateOnly] });
+      }
+      groupMap[item.dateOnly].push(item);
+    });
+
+    listEl.innerHTML = groups.map(g => `
+      <div style="padding: 12px 14px; border-radius: 12px; border: 1px solid var(--admin-border); background: var(--admin-bg);">
+        <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--admin-gold); padding-bottom: 8px; border-bottom: 1px solid var(--admin-border); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
+          <span>📅 ${g.date}</span>
+          <span style="color: var(--admin-text-muted); font-weight: 600; font-size: 0.72rem;">${g.entries.length} update${g.entries.length > 1 ? 's' : ''}</span>
         </div>
-        ${item.msg}
+        <ul style="margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--admin-text-body); line-height: 1.45;">
+          ${g.entries.map(item => `
+            <li>
+              <span style="color: var(--admin-text-muted); font-size: 0.72rem; font-weight: 600;">[${item.timeOnly}]</span>
+              ${item.msg}
+            </li>
+          `).join('')}
+        </ul>
       </div>
     `).join('');
   }
@@ -230,11 +249,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (Array.isArray(commits) && commits.length > 0) {
         const mapped = commits.map(c => {
           const d = new Date(c.commit.author.date);
-          const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) + ' • ' +
-                          d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
           return {
             sha: c.sha.slice(0, 7),
-            date: dateStr,
+            dateOnly: d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
+            timeOnly: d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
             msg: c.commit.message.split('\n')[0]
           };
         });
