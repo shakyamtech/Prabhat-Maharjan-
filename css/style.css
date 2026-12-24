@@ -4656,11 +4656,19 @@ body,
 }
 
 :root[data-theme="bright-coral"] .hero-frame-wrapper {
-  background: linear-gradient(145deg, rgba(232, 80, 40, 0.45) 0%, rgba(255, 255, 255, 0.8) 50%, rgba(249, 115, 22, 0.35) 100%);
+  background: #ffffff;
+  border: 1.5px solid rgba(232, 80, 40, 0.25);
+  box-shadow: 0 24px 60px rgba(232, 80, 40, 0.14);
 }
 
 :root[data-theme="ivory-gold"] .hero-frame-wrapper {
-  background: linear-gradient(145deg, rgba(37, 99, 235, 0.4) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(59, 130, 246, 0.3) 100%);
+  background: #ffffff;
+  border: 1.5px solid rgba(37, 99, 235, 0.22);
+  box-shadow: 0 24px 60px rgba(37, 99, 235, 0.14);
+}
+
+:root[data-theme="espresso-coral"] .hero-frame-wrapper {
+  background: linear-gradient(145deg, rgba(234, 82, 43, 0.4) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(245, 158, 11, 0.25) 100%);
 }
 
 :root[data-theme="bright-coral"] .hero-glow-amber {
