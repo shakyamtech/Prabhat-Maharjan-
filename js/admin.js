@@ -499,9 +499,9 @@ document.addEventListener('DOMContentLoaded', () => {
     grid.innerHTML = tracks.map(t => {
       return `
         <div class="item-card">
-          <div style="height: 140px; overflow: hidden; position: relative;">
-            <img src="${t.cover || 'assets/images/hero-artist.jpg'}" alt="${t.title}" style="width: 100%; height: 100%; object-fit: cover;">
-            <div style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; color: #fff;">
+          <div style="aspect-ratio: 16 / 10; overflow: hidden; position: relative; background: #0f172a;">
+            <img src="${t.cover || 'assets/images/hero-artist.jpg'}" alt="${t.title}" style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%;">
+            <div class="track-thumb-badge" style="position: absolute; bottom: 8px; right: 8px; padding: 3px 9px; border-radius: 6px; font-size: 0.74rem;">
               ${t.audioUrl ? '🎵 Real Audio' : '🎼 Synthesized'} • ⏱ ${t.duration || '03:30'}
             </div>
           </div>
@@ -856,8 +856,8 @@ document.addEventListener('DOMContentLoaded', () => {
     grid.innerHTML = items.map(g => {
       return `
         <div class="item-card">
-          <div style="height: 180px; overflow: hidden; position: relative;">
-            <img src="${g.src}" alt="${g.caption}" style="width: 100%; height: 100%; object-fit: cover;">
+          <div style="aspect-ratio: 4 / 3; overflow: hidden; position: relative; background: #0f172a;">
+            <img src="${g.src}" alt="${g.caption}" style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%;">
             <span class="badge-status badge-pending" style="position: absolute; top: 10px; left: 10px; text-transform: uppercase;">
               ${g.category}
             </span>
