@@ -4627,6 +4627,20 @@ body,
 :root[data-theme="ivory-gold"] .shows-section,
 :root[data-theme="bright-coral"] .booking-section,
 :root[data-theme="ivory-gold"] .booking-section,
+:root[data-theme="bright-coral"] .testimonials-section,
+:root[data-theme="ivory-gold"] .testimonials-section,
+:root[data-theme="bright-coral"] .faq-section,
+:root[data-theme="ivory-gold"] .faq-section {
+  background: var(--bg-surface);
+}
+
+:root[data-theme="espresso-coral"] .shows-section,
+:root[data-theme="espresso-coral"] .testimonials-section,
+:root[data-theme="espresso-coral"] .mastering-section,
+:root[data-theme="espresso-coral"] .player-section,
+:root[data-theme="espresso-coral"] .booking-section {
+  background: var(--bg-surface);
+}
 :root[data-theme="bright-coral"] .about-section,
 :root[data-theme="ivory-gold"] .about-section,
 :root[data-theme="bright-coral"] .instagram-section,
