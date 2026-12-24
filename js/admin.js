@@ -126,11 +126,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  btnLogout.addEventListener('click', () => {
-    store.logout();
-    checkAuth();
-    showToast('Logged out of Studio CMS.');
-  });
+  if (btnLogout) {
+    btnLogout.addEventListener('click', () => {
+      store.logout();
+      checkAuth();
+      showToast('Logged out of Studio CMS.');
+    });
+  }
 
   // Top-Right Profile Dropdown
   const profileBtn = document.getElementById('topbar-profile-btn');
@@ -212,6 +214,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     }, 35);
+  }
+
+  const sidebarVersionBtn = document.getElementById('sidebar-version-btn');
+  if (sidebarVersionBtn) {
+    sidebarVersionBtn.addEventListener('click', () => {
+      const aboutModal = document.getElementById('modal-about-app');
+      if (aboutModal) {
+        aboutModal.classList.add('open');
+        startAboutAutoScroll();
+      }
+    });
   }
 
   if (ddAboutApp) {
