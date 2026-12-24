@@ -2729,15 +2729,58 @@ textarea.custom-input {
   }
 
   .talents-grid {
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 
   .talent-img-box {
-    height: 160px;
+    height: 125px;
   }
 
   .talent-info {
-    padding: 16px;
+    padding: 12px;
+  }
+
+  .talent-title {
+    font-size: 0.98rem;
+    margin-bottom: 6px;
+  }
+
+  .talent-desc {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .talent-meta-tags {
+    gap: 4px;
+  }
+
+  .talent-tag {
+    font-size: 0.66rem;
+    padding: 2px 7px;
+  }
+
+  .studio-services-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .studio-card {
+    padding: 14px 12px;
+  }
+
+  .studio-card-title {
+    font-size: 0.96rem;
+  }
+
+  .studio-card-desc {
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .insta-grid {
+    gap: 10px;
   }
 
   .floating-badge-top {
@@ -2822,8 +2865,8 @@ textarea.custom-input {
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
   }
 
   /* Audio Player Mobile Optimization */
