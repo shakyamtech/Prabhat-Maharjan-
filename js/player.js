@@ -700,14 +700,18 @@ class AudioEngine {
       const barWidth = (width / bufferLength) * 1.8;
       let x = 0;
 
+      const styles = getComputedStyle(document.documentElement);
+      const accentPrimary = styles.getPropertyValue('--accent-gold').trim() || '#f59e0b';
+      const accentLight = styles.getPropertyValue('--accent-gold-light').trim() || '#fbbf24';
+      const accentSecondary = styles.getPropertyValue('--accent-violet-light').trim() || '#a855f7';
+
       for (let i = 0; i < bufferLength; i++) {
         const barHeight = (dataArray[i] / 255) * height * 0.9 + 3;
 
-        // Gradient from warm amber to electric violet
         const grad = ctx.createLinearGradient(0, height, 0, 0);
-        grad.addColorStop(0, 'rgba(245, 158, 11, 0.4)');
-        grad.addColorStop(0.6, '#f59e0b');
-        grad.addColorStop(1, '#a855f7');
+        grad.addColorStop(0, accentPrimary + '66');
+        grad.addColorStop(0.6, accentPrimary);
+        grad.addColorStop(1, accentSecondary || accentLight);
 
         ctx.fillStyle = grad;
         ctx.beginPath();

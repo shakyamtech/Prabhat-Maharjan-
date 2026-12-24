@@ -4892,10 +4892,75 @@ body,
   color: var(--accent-gold);
 }
 
+:root[data-theme="bright-coral"] .icon-instruments,
 :root[data-theme="ivory-gold"] .icon-instruments,
 :root[data-theme="ivory-gold"] .icon-mixing {
   background: rgba(37, 99, 235, 0.12);
   color: var(--accent-gold);
+}
+
+:root[data-theme="bright-coral"] .icon-instruments {
+  background: rgba(232, 80, 40, 0.12);
+  color: var(--accent-gold);
+}
+
+/* Light Mode Audio Player Polish */
+:root[data-theme="bright-coral"] .player-badge-live {
+  background: rgba(232, 80, 40, 0.12);
+  color: var(--accent-gold-dark);
+}
+
+:root[data-theme="ivory-gold"] .player-badge-live {
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--accent-gold-dark);
+}
+
+:root[data-theme="bright-coral"] .visualizer-container,
+:root[data-theme="ivory-gold"] .visualizer-container {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+:root[data-theme="bright-coral"] .player-playlist-panel,
+:root[data-theme="ivory-gold"] .player-playlist-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+:root[data-theme="bright-coral"] .playlist-track:hover,
+:root[data-theme="ivory-gold"] .playlist-track:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+:root[data-theme="bright-coral"] .playlist-track.active,
+:root[data-theme="ivory-gold"] .playlist-track.active {
+  background: #ffffff;
+  border-color: var(--accent-gold);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+:root[data-theme="bright-coral"] .playlist-track.active .playlist-track-title,
+:root[data-theme="ivory-gold"] .playlist-track.active .playlist-track-title {
+  color: var(--accent-gold-dark);
+}
+
+:root[data-theme="bright-coral"] .btn-play-pause,
+:root[data-theme="bright-coral"] .btn-play-pause:hover,
+:root[data-theme="ivory-gold"] .btn-play-pause,
+:root[data-theme="ivory-gold"] .btn-play-pause:hover {
+  color: #ffffff;
+}
+
+:root[data-theme="bright-coral"] .progress-slider,
+:root[data-theme="bright-coral"] .volume-slider,
+:root[data-theme="ivory-gold"] .progress-slider,
+:root[data-theme="ivory-gold"] .volume-slider {
+  background: rgba(15, 23, 42, 0.14);
+}
+
+:root[data-theme="bright-coral"] .volume-slider::-webkit-slider-thumb,
+:root[data-theme="ivory-gold"] .volume-slider::-webkit-slider-thumb {
+  background: var(--accent-gold);
 }
 
 :root[data-theme="bright-coral"] .insta-profile-bar,
