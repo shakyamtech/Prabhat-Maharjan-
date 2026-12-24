@@ -339,6 +339,130 @@
       font-weight: 600;
     }
 
+    /* Top-Right Profile Dropdown */
+    .topbar-profile-wrap {
+      position: relative;
+    }
+
+    .topbar-profile-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 12px 4px 5px;
+      border-radius: 999px;
+      background: var(--admin-surface);
+      border: 1px solid var(--admin-border);
+      color: var(--admin-text);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .topbar-profile-btn:hover {
+      border-color: var(--admin-gold);
+    }
+
+    .topbar-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--admin-gold), var(--admin-violet));
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topbar-profile-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 240px;
+      background: var(--admin-surface);
+      border: 1px solid var(--admin-border);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+      padding: 8px;
+      display: none;
+      z-index: 2000;
+    }
+
+    .topbar-profile-dropdown.open {
+      display: block;
+    }
+
+    .profile-dd-header {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--admin-border);
+      margin-bottom: 6px;
+    }
+
+    .profile-dd-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--admin-text);
+    }
+
+    .profile-dd-role {
+      font-size: 0.74rem;
+      color: #10b981;
+      font-weight: 600;
+    }
+
+    .profile-dd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: none;
+      background: transparent;
+      color: var(--admin-text-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .profile-dd-item:hover {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--admin-gold);
+    }
+
+    .profile-dd-item.danger {
+      color: #ef4444;
+    }
+
+    .profile-dd-item.danger:hover {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+    }
+
+    .dd-theme-dots {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .dd-theme-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(128, 128, 128, 0.4);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .dd-theme-dot:hover {
+      transform: scale(1.25);
+    }
+
     @media (max-width: 1024px) {
       .settings-two-col {
         grid-template-columns: 1fr;
@@ -1212,6 +1336,46 @@
               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
               <span>Live Site</span>
             </a>
+
+            <!-- Top-Right Profile Dropdown -->
+            <div class="topbar-profile-wrap" id="topbar-profile-wrap">
+              <button type="button" class="topbar-profile-btn" id="topbar-profile-btn" aria-haspopup="true" aria-expanded="false">
+                <span class="topbar-avatar">PM</span>
+                <span class="topbar-profile-name">Prabhat</span>
+                <span style="font-size: 0.7rem; opacity: 0.7;">▾</span>
+              </button>
+
+              <div class="topbar-profile-dropdown" id="topbar-profile-dropdown">
+                <div class="profile-dd-header">
+                  <div class="profile-dd-name">Prabhat Maharjan</div>
+                  <div class="profile-dd-role">● Studio Admin Online</div>
+                </div>
+
+                <button type="button" class="profile-dd-item" id="dd-profile-settings">
+                  <span>⚙️ Profile &amp; Studio Settings</span>
+                </button>
+
+                <div class="profile-dd-item" id="dd-theme-row" style="cursor: default;">
+                  <span id="dd-open-themes" style="cursor: pointer;">🎨 Theme</span>
+                  <span class="dd-theme-dots">
+                    <span class="dd-theme-dot" data-quick-theme="bright-coral" title="Bright Coral" style="background: #e85028;"></span>
+                    <span class="dd-theme-dot" data-quick-theme="ivory-gold" title="Royal Pearl" style="background: #2563eb;"></span>
+                    <span class="dd-theme-dot" data-quick-theme="espresso-coral" title="Espresso" style="background: #3b1c18;"></span>
+                    <span class="dd-theme-dot" data-quick-theme="midnight-gold" title="Midnight Gold" style="background: #0f172a;"></span>
+                  </span>
+                </div>
+
+                <button type="button" class="profile-dd-item" id="dd-about-app">
+                  <span>ℹ️ About App</span>
+                </button>
+
+                <div style="border-top: 1px solid var(--admin-border); margin: 6px 0;"></div>
+
+                <button type="button" class="profile-dd-item danger" id="dd-exit-logout">
+                  <span>🚪 Exit / Logout</span>
+                </button>
+              </div>
+            </div>
           </div>
         </header>
 
@@ -1852,6 +2016,28 @@
     </div>
   </div>
 
+  <!-- Modal: About App -->
+  <div class="modal-overlay" id="modal-about-app">
+    <div class="modal-box" style="max-width: 440px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-size: 1.2rem; margin: 0;">About Studio CMS</h3>
+        <button type="button" class="btn-close-modal" style="background: none; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer;">&times;</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--admin-text-body);">
+        <div><strong>App:</strong> Prabhat Maharjan Studio CMS (v2.5)</div>
+        <div><strong>Official Domain:</strong> <a href="https://prabhatmaharjan.com.np" target="_blank" style="color: var(--admin-gold);">prabhatmaharjan.com.np</a></div>
+        <div><strong>Real-time Database:</strong> Firebase Cloud Firestore</div>
+        <div><strong>Media Storage:</strong> Cloudinary CDN &amp; Cloudflare Pages</div>
+        <div style="color: var(--admin-text-muted); font-size: 0.8rem; margin-top: 6px;">
+          Manage live bookings, concerts, audio tracks, photo gallery, services &amp; pricing, and live website themes in real time.
+        </div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+        <button type="button" class="btn btn-primary btn-close-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="admin-toast">
     <span id="toast-icon">✓</span>
@@ -1864,6 +2050,6 @@
   <script src="js/firebase-upload.js?v=20261122c"></script>
   <script src="js/firebase-db.js?v=20261122c"></script>
   <script src="js/cms-store.js?v=20261224a"></script>
-  <script src="js/admin.js?v=20261224h"></script>
+  <script src="js/admin.js?v=20261224p"></script>
 </body>
 </html>

@@ -132,6 +132,71 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast('Logged out of Studio CMS.');
   });
 
+  // Top-Right Profile Dropdown
+  const profileBtn = document.getElementById('topbar-profile-btn');
+  const profileDropdown = document.getElementById('topbar-profile-dropdown');
+  const ddProfileSettings = document.getElementById('dd-profile-settings');
+  const ddOpenThemes = document.getElementById('dd-open-themes');
+  const ddAboutApp = document.getElementById('dd-about-app');
+  const ddExitLogout = document.getElementById('dd-exit-logout');
+
+  if (profileBtn && profileDropdown) {
+    profileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = profileDropdown.classList.toggle('open');
+      profileBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+        profileDropdown.classList.remove('open');
+        profileBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  if (ddProfileSettings) {
+    ddProfileSettings.addEventListener('click', () => {
+      activateAdminTab('tab-settings');
+      if (profileDropdown) profileDropdown.classList.remove('open');
+    });
+  }
+
+  if (ddOpenThemes) {
+    ddOpenThemes.addEventListener('click', () => {
+      activateAdminTab('tab-settings');
+      if (profileDropdown) profileDropdown.classList.remove('open');
+    });
+  }
+
+  document.querySelectorAll('[data-quick-theme]').forEach(dot => {
+    dot.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const selected = dot.getAttribute('data-quick-theme');
+      if (!selected) return;
+      applyAdminTheme(selected);
+      store.updateSettings({ websiteTheme: selected });
+      showToast('Theme updated & synced live!');
+    });
+  });
+
+  if (ddAboutApp) {
+    ddAboutApp.addEventListener('click', () => {
+      if (profileDropdown) profileDropdown.classList.remove('open');
+      const aboutModal = document.getElementById('modal-about-app');
+      if (aboutModal) aboutModal.classList.add('open');
+    });
+  }
+
+  if (ddExitLogout) {
+    ddExitLogout.addEventListener('click', () => {
+      if (profileDropdown) profileDropdown.classList.remove('open');
+      store.logout();
+      checkAuth();
+      showToast('Logged out of Studio CMS.');
+    });
+  }
+
   // Tabs & Sidebar Navigation
   const navItems = document.querySelectorAll('.sidebar-nav-item, .cms-tab-btn');
   const tabPanes = document.querySelectorAll('.cms-pane');
