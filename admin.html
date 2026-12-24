@@ -181,6 +181,42 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     }
 
+    :root[data-theme="bright-coral"] .sidebar-footer,
+    :root[data-theme="ivory-gold"] .sidebar-footer {
+      background: var(--admin-sidebar-bg);
+      border-top: 1px solid var(--admin-border);
+    }
+
+    :root[data-theme="bright-coral"] .sidebar-user-card,
+    :root[data-theme="ivory-gold"] .sidebar-user-card {
+      background: #ffffff;
+      border: 1px solid var(--admin-border);
+    }
+
+    :root[data-theme="bright-coral"] .sidebar-user-avatar,
+    :root[data-theme="ivory-gold"] .sidebar-user-avatar {
+      color: #ffffff;
+    }
+
+    :root[data-theme="bright-coral"] .sidebar-action-btns .btn,
+    :root[data-theme="ivory-gold"] .sidebar-action-btns .btn,
+    :root[data-theme="bright-coral"] .sidebar-footer a,
+    :root[data-theme="ivory-gold"] .sidebar-footer a,
+    :root[data-theme="bright-coral"] .sidebar-footer button,
+    :root[data-theme="ivory-gold"] .sidebar-footer button {
+      background: #ffffff;
+      color: var(--admin-text) !important;
+      border: 1px solid var(--admin-border);
+    }
+
+    :root[data-theme="bright-coral"] .sidebar-footer button:hover,
+    :root[data-theme="ivory-gold"] .sidebar-footer button:hover,
+    :root[data-theme="bright-coral"] .sidebar-footer a:hover,
+    :root[data-theme="ivory-gold"] .sidebar-footer a:hover {
+      border-color: var(--admin-gold);
+      color: var(--admin-gold) !important;
+    }
+
     /* Two-Column Settings & Visual Theme Cards */
     .settings-two-col {
       display: grid;
