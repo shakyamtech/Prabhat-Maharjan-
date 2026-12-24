@@ -4321,10 +4321,73 @@ textarea.form-control {
 /* ==========================================================================
    FLUID MOTION & PARABAR-INSPIRED MICRO-ANIMATIONS
    ========================================================================== */
+body,
+.navbar,
+.talent-card,
+.studio-card,
+.booking-card,
+.booking-summary-sidebar,
+.player-wrapper,
+.service-select-card,
+.show-item-card,
+.footer {
+  transition: background-color 0.45s ease, color 0.3s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+@keyframes heroFadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroCardPop {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-badge-row {
+  animation: heroFadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.hero-headline {
+  animation: heroFadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.hero-tagline {
+  animation: heroFadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.hero-bio {
+  animation: heroFadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+.hero-cta-group {
+  animation: heroFadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.hero-stats-strip {
+  animation: heroFadeSlideUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+.hero-image-frame {
+  animation: heroCardPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
 .anim-reveal {
   opacity: 0;
-  transform: translateY(28px) scale(0.985);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(32px) scale(0.98);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -4482,8 +4545,14 @@ textarea.form-control {
   background: rgba(248, 250, 252, 0.88);
 }
 
+:root[data-theme="bright-coral"] .nav-logo,
+:root[data-theme="ivory-gold"] .nav-logo,
+:root[data-theme="bright-coral"] .nav-logo span,
+:root[data-theme="ivory-gold"] .nav-logo span,
 :root[data-theme="bright-coral"] .brand-name,
 :root[data-theme="ivory-gold"] .brand-name,
+:root[data-theme="bright-coral"] .hero-headline,
+:root[data-theme="ivory-gold"] .hero-headline,
 :root[data-theme="bright-coral"] .hero-title,
 :root[data-theme="ivory-gold"] .hero-title,
 :root[data-theme="bright-coral"] .section-title,
@@ -4713,16 +4782,48 @@ textarea.form-control {
   border-color: var(--accent-gold);
 }
 
+:root[data-theme="bright-coral"] .hero-headline span.gradient-text,
+:root[data-theme="bright-coral"] .section-title .text-gradient,
 :root[data-theme="bright-coral"] .text-gradient {
-  background: linear-gradient(135deg, #d63c18 0%, #f97316 100%);
+  background: linear-gradient(135deg, #1a1412 0%, #e85028 58%, #f97316 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+:root[data-theme="ivory-gold"] .hero-headline span.gradient-text,
+:root[data-theme="ivory-gold"] .section-title .text-gradient,
 :root[data-theme="ivory-gold"] .text-gradient {
-  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #b45309 58%, #d97706 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme="bright-coral"] .stat-number,
+:root[data-theme="ivory-gold"] .stat-number {
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme="bright-coral"] .hero-tagline,
+:root[data-theme="ivory-gold"] .hero-tagline {
+  color: var(--accent-gold-dark);
+}
+
+:root[data-theme="bright-coral"] .btn-outline-gold,
+:root[data-theme="ivory-gold"] .btn-outline-gold {
+  color: var(--accent-gold-dark);
+  border-color: var(--accent-gold);
+}
+
+:root[data-theme="bright-coral"] .btn-outline-gold:hover,
+:root[data-theme="ivory-gold"] .btn-outline-gold:hover {
+  color: #ffffff;
+}
+
+:root[data-theme="bright-coral"] .nav-logo .logo-sub,
+:root[data-theme="ivory-gold"] .nav-logo .logo-sub {
+  color: var(--accent-gold-dark);
 }
 
 :root[data-theme="bright-coral"] .section-tag,

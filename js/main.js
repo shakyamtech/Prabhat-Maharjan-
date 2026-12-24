@@ -588,4 +588,25 @@ function initScrollAnimations() {
   document.querySelectorAll('.reveal-on-scroll, .anim-reveal').forEach(el => {
     observer.observe(el);
   });
+
+  // Animated Stat Number Counters (12+, 180+, 300+)
+  document.querySelectorAll('.stat-number').forEach(el => {
+    const raw = el.textContent.trim();
+    const match = raw.match(/^(\d+)(.*)$/);
+    if (!match) return;
+    const target = parseInt(match[1], 10);
+    const suffix = match[2] || '';
+    let start = 0;
+    const duration = 1200;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.round(start + (target - start) * eased);
+      el.textContent = val + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
 }
