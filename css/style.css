@@ -952,7 +952,7 @@ img {
 .player-badge-live {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 9px;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
@@ -960,9 +960,9 @@ img {
   text-transform: uppercase;
   color: var(--accent-gold);
   background: transparent;
-  padding: 0;
+  padding: 5px 0 5px 7px;
   border-radius: 0;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .player-track-title {
