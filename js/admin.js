@@ -499,6 +499,18 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('modal-service').classList.add('open');
       });
     }
+
+    const btnAddPackageModal = document.getElementById('btn-add-package-modal');
+    if (btnAddPackageModal) {
+      btnAddPackageModal.addEventListener('click', () => {
+        const form = document.getElementById('form-package');
+        if (form) form.reset();
+        document.getElementById('package-id').value = '';
+        document.getElementById('modal-package-title').textContent = 'Add Mixing & Mastering Package';
+        document.getElementById('btn-save-package').textContent = 'Save Package';
+        document.getElementById('modal-package').classList.add('open');
+      });
+    }
   }
 
   // Dashboard Loader
@@ -509,6 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTracks();
     renderGallery();
     renderServices();
+    renderPackages();
     loadSettings();
   }
 
@@ -518,6 +531,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('cms:gallery-updated', () => { updateKPIs(); renderGallery(); });
   window.addEventListener('cms:bookings-updated', () => { updateKPIs(); renderBookings(); });
   window.addEventListener('cms:services-updated', () => { updateKPIs(); renderServices(); });
+  window.addEventListener('cms:packages-updated', () => { renderPackages(); });
 
   function updateKPIs() {
     const bookings = store.getBookings();
@@ -1269,6 +1283,94 @@ document.addEventListener('DOMContentLoaded', () => {
       formService.reset();
       updateKPIs();
       renderServices();
+    });
+  }
+
+  // 5B. MIXING & MASTERING PACKAGES
+  function renderPackages() {
+    const grid = document.getElementById('packages-items-grid');
+    if (!grid) return;
+    const packages = store.getPackages();
+
+    grid.innerHTML = packages.map(p => {
+      const featuresCount = Array.isArray(p.features) ? p.features.length : 0;
+      return `
+        <div class="item-card" style="${p.featured ? 'border-color: var(--admin-gold);' : ''}">
+          <div class="item-card-body">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px;">
+              <span style="font-size: 1.05rem; font-weight: 800; color: var(--admin-gold);">${p.price} <small style="font-weight: 500; color: var(--admin-text-muted);">${p.unit || ''}</small></span>
+              ${p.featured ? `<span class="badge-status badge-confirmed" style="font-size: 0.7rem;">⭐ ${p.badgeText || 'Most Popular'}</span>` : ''}
+            </div>
+            <h4 style="color: #fff; font-size: 1.05rem; margin-bottom: 6px;">${p.title}</h4>
+            <p style="color: var(--admin-text-muted); font-size: 0.82rem; line-height: 1.45; margin-bottom: 10px;">${p.description || ''}</p>
+            <div style="font-size: 0.76rem; color: var(--admin-text-body);">✓ ${featuresCount} included features</div>
+          </div>
+          <div class="item-card-footer">
+            <button onclick="editPackage('${p.id}')" class="btn btn-secondary btn-sm" style="padding: 5px 12px; font-size: 0.82rem;">✏️ Edit</button>
+            <button onclick="deletePackage('${p.id}')" class="btn btn-secondary btn-sm" style="color: #ef4444; padding: 5px 12px; font-size: 0.82rem;">🗑️ Delete</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.editPackage = (id) => {
+    const pkg = store.getPackages().find(p => p.id === id);
+    if (!pkg) return;
+
+    document.getElementById('package-id').value = pkg.id;
+    document.getElementById('package-title').value = pkg.title || '';
+    document.getElementById('package-price').value = pkg.price || '';
+    document.getElementById('package-unit').value = pkg.unit || '';
+    document.getElementById('package-desc').value = pkg.description || '';
+    document.getElementById('package-features').value = Array.isArray(pkg.features) ? pkg.features.join('\n') : '';
+    document.getElementById('package-btn-text').value = pkg.buttonText || `Choose ${pkg.title}`;
+    document.getElementById('package-featured').checked = Boolean(pkg.featured);
+
+    document.getElementById('modal-package-title').textContent = 'Edit Mixing & Mastering Package';
+    document.getElementById('btn-save-package').textContent = 'Update Package';
+    document.getElementById('modal-package').classList.add('open');
+  };
+
+  window.deletePackage = (id) => {
+    if (confirm('Delete this Mixing & Mastering package?')) {
+      store.deletePackage(id);
+      renderPackages();
+      showToast('Package deleted.');
+    }
+  };
+
+  const formPackage = document.getElementById('form-package');
+  if (formPackage) {
+    formPackage.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('package-id').value;
+      const featuresRaw = document.getElementById('package-features').value;
+      const features = featuresRaw.split('\n').map(l => l.trim()).filter(Boolean);
+
+      const pkgData = {
+        title: document.getElementById('package-title').value.trim(),
+        price: document.getElementById('package-price').value.trim(),
+        unit: document.getElementById('package-unit').value.trim(),
+        description: document.getElementById('package-desc').value.trim(),
+        features,
+        buttonText: document.getElementById('package-btn-text').value.trim() || 'Choose Package',
+        featured: document.getElementById('package-featured').checked,
+        badgeText: 'Most Popular'
+      };
+
+      if (id) {
+        store.updatePackage(id, pkgData);
+        showToast('Package updated & synced live!');
+      } else {
+        pkgData.id = `pkg-${Date.now()}`;
+        store.addPackage(pkgData);
+        showToast('New package added & synced live!');
+      }
+
+      document.getElementById('modal-package').classList.remove('open');
+      formPackage.reset();
+      renderPackages();
     });
   }
 

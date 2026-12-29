@@ -9,6 +9,7 @@ const CMS_STORAGE_KEYS = {
   TRACKS: 'prabhat_cms_tracks',
   GALLERY: 'prabhat_cms_gallery',
   SERVICES: 'prabhat_cms_services',
+  PACKAGES: 'prabhat_cms_packages',
   SETTINGS: 'prabhat_cms_settings',
   AUTH: 'prabhat_cms_auth_session'
 };
@@ -61,6 +62,60 @@ const DEFAULT_SERVICES = [
     price: 'NPR 5,000',
     rateValue: 'NPR 5,000 / $40',
     description: 'Guitar/Piano/Violin technique or Logic Pro/Pro Tools audio engineering clinic.'
+  }
+];
+
+const DEFAULT_PACKAGES = [
+  {
+    id: 'pkg-1',
+    title: 'Stereo Mastering',
+    description: 'Ideal for polished stereo mixes needing analog warmth, final EQ balance, and streaming loudness.',
+    price: 'Rs. 3,500',
+    unit: '/ Track ($35)',
+    featured: false,
+    badgeText: 'Most Popular',
+    buttonText: 'Choose Stereo Master',
+    features: [
+      'Analog outboard summing & tape saturation',
+      '-14 LUFS Spotify / Apple Music compliance',
+      '24-bit 48kHz WAV + 320kbps MP3 delivery',
+      'Up to 2 revision passes included',
+      'Turnaround: 48–72 hours'
+    ]
+  },
+  {
+    id: 'pkg-2',
+    title: 'Stem Mastering',
+    description: 'Maximum control over individual sub-groups (Drums, Bass, Guitars, Vocals, Instruments).',
+    price: 'Rs. 8,000',
+    unit: '/ Track ($75)',
+    featured: true,
+    badgeText: 'Most Popular',
+    buttonText: 'Choose Stem Master',
+    features: [
+      'Up to 8 stereo group stems processed',
+      'Individual vocal/instrument de-essing & glue',
+      'Multiband stereo imaging & low-end mono check',
+      'Instrumental & Acapella master versions included',
+      'Up to 3 revision passes included'
+    ]
+  },
+  {
+    id: 'pkg-3',
+    title: 'Full Mix & Master',
+    description: 'Complete end-to-end production mixdown from raw recorded stems to polished commercial release.',
+    price: 'Rs. 18,000',
+    unit: '/ Track ($160)',
+    featured: false,
+    badgeText: 'Most Popular',
+    buttonText: 'Choose Full Mix & Master',
+    features: [
+      'Unlimited audio stems / multi-tracks',
+      'Vocal pitch correction (Melodyne) & timing alignment',
+      'Drum replacement/layering & acoustic sweetening',
+      'Final analog master + Performance tracks',
+      'Dedicated studio listening session in Patan'
+    ]
   }
 ];
 
@@ -380,6 +435,14 @@ class CMSStore {
         }
       });
 
+      // 7. Real-time Mixing & Mastering Packages listener
+      window.firebaseSync.listenCollection('packages', (cloudPackages) => {
+        if (Array.isArray(cloudPackages) && cloudPackages.length > 0) {
+          localStorage.setItem(CMS_STORAGE_KEYS.PACKAGES, JSON.stringify(cloudPackages));
+          window.dispatchEvent(new CustomEvent('cms:packages-updated', { detail: cloudPackages }));
+        }
+      });
+
       // Seed cloud data if first time
       const cloudTracks = await window.firebaseSync.loadCollection('tracks');
       if (!cloudTracks || cloudTracks.length === 0) {
@@ -393,6 +456,10 @@ class CMSStore {
       if (!cloudServices || cloudServices.length === 0) {
         window.firebaseSync.saveCollection('services', this.getServices());
       }
+      const cloudPackages = await window.firebaseSync.loadCollection('packages');
+      if (!cloudPackages || cloudPackages.length === 0) {
+        window.firebaseSync.saveCollection('packages', this.getPackages());
+      }
     }, 400);
   }
 
@@ -405,6 +472,9 @@ class CMSStore {
     }
     if (!localStorage.getItem(CMS_STORAGE_KEYS.SERVICES)) {
       localStorage.setItem(CMS_STORAGE_KEYS.SERVICES, JSON.stringify(DEFAULT_SERVICES));
+    }
+    if (!localStorage.getItem(CMS_STORAGE_KEYS.PACKAGES)) {
+      localStorage.setItem(CMS_STORAGE_KEYS.PACKAGES, JSON.stringify(DEFAULT_PACKAGES));
     }
     try {
       const storedTracks = JSON.parse(localStorage.getItem(CMS_STORAGE_KEYS.TRACKS) || '[]');
@@ -712,6 +782,42 @@ class CMSStore {
     localStorage.setItem(CMS_STORAGE_KEYS.SERVICES, JSON.stringify(services));
     if (window.firebaseSync) window.firebaseSync.saveCollection('services', services);
     return services;
+  }
+
+  // Mixing & Mastering Packages
+  getPackages() {
+    try {
+      const stored = localStorage.getItem(CMS_STORAGE_KEYS.PACKAGES);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+      return DEFAULT_PACKAGES;
+    } catch (e) {
+      return DEFAULT_PACKAGES;
+    }
+  }
+
+  addPackage(pkg) {
+    const packages = this.getPackages();
+    packages.push(pkg);
+    localStorage.setItem(CMS_STORAGE_KEYS.PACKAGES, JSON.stringify(packages));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('packages', packages);
+    return packages;
+  }
+
+  updatePackage(id, updatedFields) {
+    const packages = this.getPackages().map(p => p.id === id ? { ...p, ...updatedFields } : p);
+    localStorage.setItem(CMS_STORAGE_KEYS.PACKAGES, JSON.stringify(packages));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('packages', packages);
+    return packages;
+  }
+
+  deletePackage(id) {
+    const packages = this.getPackages().filter(p => p.id !== id);
+    localStorage.setItem(CMS_STORAGE_KEYS.PACKAGES, JSON.stringify(packages));
+    if (window.firebaseSync) window.firebaseSync.saveCollection('packages', packages);
+    return packages;
   }
 
   resetAllData() {

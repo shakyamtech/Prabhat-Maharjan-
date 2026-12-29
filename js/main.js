@@ -6,6 +6,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initSettingsSync();
+  initPackagesRender();
   initNavbar();
   initConcertCountdown();
   initShowsFilter();
@@ -62,6 +63,36 @@ function initSettingsSync() {
 }
 
 window.addEventListener('cms:settings-updated', initSettingsSync);
+
+function initPackagesRender() {
+  const grid = document.getElementById('mixing-packages-grid');
+  if (!grid || !window.cmsStore || !window.cmsStore.getPackages) return;
+
+  const packages = window.cmsStore.getPackages();
+  if (!Array.isArray(packages) || packages.length === 0) return;
+
+  const checkSvg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
+
+  grid.innerHTML = packages.map(p => {
+    const featList = Array.isArray(p.features) ? p.features : [];
+    return `
+      <div class="package-card ${p.featured ? 'featured' : ''}">
+        ${p.featured ? `<span class="package-badge">${p.badgeText || 'Most Popular'}</span>` : ''}
+        <h3 class="package-title">${p.title}</h3>
+        <p class="package-desc">${p.description || ''}</p>
+        <div class="package-price">
+          ${p.price} <span>${p.unit || ''}</span>
+        </div>
+        <ul class="package-features">
+          ${featList.map(f => `<li>${checkSvg} ${f}</li>`).join('')}
+        </ul>
+        <a href="booking.html?service=srv-2" class="btn ${p.featured ? 'btn-primary' : 'btn-secondary'}" style="width: 100%; text-align: center;">${p.buttonText || 'Choose Package'}</a>
+      </div>
+    `;
+  }).join('');
+}
+
+window.addEventListener('cms:packages-updated', initPackagesRender);
 
 /* --------------------------------------------------------------------------
    NAVBAR & ACTIVE LINK HIGHLIGHTING
