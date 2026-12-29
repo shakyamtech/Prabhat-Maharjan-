@@ -72,6 +72,7 @@ const DEFAULT_SETTINGS = {
   instagramUrl: 'https://www.instagram.com/maharjan.prabhat/',
   youtubeUrl: 'https://www.youtube.com/channel/UC5GVgl4vYWJJbNpOG7TTtnA',
   websiteTheme: 'bright-coral',
+  visualizerStyle: 'bars-pro',
   adminPin: 'studio@2026'
 };
 

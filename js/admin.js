@@ -11,26 +11,52 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeEl = document.getElementById('set-theme');
     if (themeEl) themeEl.value = activeTheme;
 
-    document.querySelectorAll('.theme-preview-card').forEach(card => {
+    document.querySelectorAll('.theme-preview-card[data-theme-value]').forEach(card => {
       const isMatch = card.getAttribute('data-theme-value') === activeTheme;
       card.classList.toggle('active', isMatch);
       const pill = card.querySelector('.theme-status-pill');
       if (pill) pill.textContent = isMatch ? '✓ Active' : 'Apply';
     });
   }
+
+  function applyVisualizerStyle(viz) {
+    const activeViz = viz || 'bars-pro';
+    const vizEl = document.getElementById('set-visualizer');
+    if (vizEl) vizEl.value = activeViz;
+
+    document.querySelectorAll('.viz-preview-card').forEach(card => {
+      const isMatch = card.getAttribute('data-viz-value') === activeViz;
+      card.classList.toggle('active', isMatch);
+      const pill = card.querySelector('.viz-status-pill');
+      if (pill) pill.textContent = isMatch ? '✓ Active' : 'Apply';
+    });
+  }
+
   applyAdminTheme(store.getSettings().websiteTheme);
+  applyVisualizerStyle(store.getSettings().visualizerStyle);
   window.addEventListener('cms:settings-updated', (e) => {
     const s = (e && e.detail) ? e.detail : store.getSettings();
     applyAdminTheme(s.websiteTheme);
+    applyVisualizerStyle(s.visualizerStyle);
   });
 
-  document.querySelectorAll('.theme-preview-card').forEach(card => {
+  document.querySelectorAll('.theme-preview-card[data-theme-value]').forEach(card => {
     card.addEventListener('click', () => {
       const selectedTheme = card.getAttribute('data-theme-value');
       if (!selectedTheme) return;
       applyAdminTheme(selectedTheme);
       store.updateSettings({ websiteTheme: selectedTheme });
       showToast('Theme applied & synced live!');
+    });
+  });
+
+  document.querySelectorAll('.viz-preview-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const selectedViz = card.getAttribute('data-viz-value');
+      if (!selectedViz) return;
+      applyVisualizerStyle(selectedViz);
+      store.updateSettings({ visualizerStyle: selectedViz });
+      showToast('Audio Spectrum style synced live!');
     });
   });
 
@@ -1250,6 +1276,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function loadSettings() {
     const s = store.getSettings();
     applyAdminTheme(s.websiteTheme || 'bright-coral');
+    applyVisualizerStyle(s.visualizerStyle || 'bars-pro');
     document.getElementById('set-whatsapp').value = s.whatsappNumber || '9779840515079';
     document.getElementById('set-email').value = s.studioEmail || 'prabhatmaharjan97@gmail.com';
     document.getElementById('set-address').value = s.studioAddress || '';
@@ -1261,9 +1288,11 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const pin = document.getElementById('set-pin').value.trim();
     const themeEl = document.getElementById('set-theme');
+    const vizEl = document.getElementById('set-visualizer');
 
     const updated = {
       websiteTheme: themeEl ? themeEl.value : 'bright-coral',
+      visualizerStyle: vizEl ? vizEl.value : 'bars-pro',
       whatsappNumber: document.getElementById('set-whatsapp').value.trim().replace(/[^0-9]/g, ''),
       studioEmail: document.getElementById('set-email').value.trim(),
       studioAddress: document.getElementById('set-address').value.trim(),

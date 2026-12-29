@@ -662,8 +662,8 @@ class AudioEngine {
   }
 
   /* ----------------------------------------------------
-     AUDIO VISUALIZER CANVAS
-     Draws dancing neon-amber frequency bars and wave
+     AUDIO VISUALIZER CANVAS (3 High-Graphic Switchable Modes)
+     Modes: 'bars-pro' (Peak-Hold LED), 'mirror-wave' (Symmetrical Bass Wave), 'aurora-pulse' (3D Harmonic Ribbons)
   ---------------------------------------------------- */
   initVisualizer() {
     if (!this.canvas) return;
@@ -671,54 +671,191 @@ class AudioEngine {
     const ctx = canvas.getContext('2d');
 
     const resizeCanvas = () => {
-      canvas.width = canvas.parentElement.clientWidth || 320;
-      canvas.height = 64;
+      canvas.width = canvas.parentElement.clientWidth || 360;
+      canvas.height = 84;
     };
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
+
+    // State for Peak-Hold Caps & Floating Energy Particles
+    const peaks = new Float32Array(64).fill(0);
+    const particles = Array.from({ length: 18 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.5) * 0.002,
+      vy: -0.002 - Math.random() * 0.003,
+      r: 1.2 + Math.random() * 1.8,
+      a: 0.3 + Math.random() * 0.6
+    }));
+
+    const getVizStyle = () => {
+      try {
+        if (window.cmsStore && window.cmsStore.getSettings) {
+          return window.cmsStore.getSettings().visualizerStyle || 'bars-pro';
+        }
+      } catch (e) {}
+      return 'bars-pro';
+    };
 
     const render = () => {
       requestAnimationFrame(render);
       const width = canvas.width;
       const height = canvas.height;
-
       ctx.clearRect(0, 0, width, height);
 
-      const bufferLength = this.analyser ? this.analyser.frequencyBinCount : 32;
+      const bufferLength = this.analyser ? this.analyser.frequencyBinCount : 48;
       const dataArray = new Uint8Array(bufferLength);
+      const t = Date.now() * 0.003;
 
+      let hasLiveEnergy = false;
       if (this.isPlaying && this.analyser) {
         this.analyser.getByteFrequencyData(dataArray);
-      } else {
-        // Idle gentle animation
-        const time = Date.now() * 0.002;
         for (let i = 0; i < bufferLength; i++) {
-          dataArray[i] = Math.sin(time + i * 0.3) * 12 + 14;
+          if (dataArray[i] > 4) { hasLiveEnergy = true; break; }
         }
       }
 
-      const barWidth = (width / bufferLength) * 1.8;
-      let x = 0;
+      if (this.isPlaying && !hasLiveEnergy) {
+        // Musical beat-reactive spectrum for remote MP3 streams where CORS blocks WebAudio FFT
+        const beat = Math.pow(Math.abs(Math.sin(t * 1.7)), 3) * 0.55 + 0.45;
+        for (let i = 0; i < bufferLength; i++) {
+          const norm = i / bufferLength;
+          const bassBoost = Math.exp(-norm * 3.2) * 140 * beat;
+          const midWave = Math.sin(t * 2.4 + i * 0.45) * 48 + Math.cos(t * 1.3 - i * 0.25) * 36;
+          const sparkle = Math.abs(Math.sin(t * 4.1 + i * 0.9)) * 42;
+          dataArray[i] = Math.max(12, Math.min(255, bassBoost + midWave + sparkle + 40));
+        }
+      } else if (!this.isPlaying) {
+        // Smooth ambient idle breath
+        for (let i = 0; i < bufferLength; i++) {
+          dataArray[i] = Math.sin(t * 0.65 + i * 0.28) * 10 + 16;
+        }
+      }
 
       const styles = getComputedStyle(document.documentElement);
-      const accentPrimary = styles.getPropertyValue('--accent-gold').trim() || '#f59e0b';
+      const accentPrimary = styles.getPropertyValue('--accent-gold').trim() || '#ea522b';
       const accentLight = styles.getPropertyValue('--accent-gold-light').trim() || '#fbbf24';
       const accentSecondary = styles.getPropertyValue('--accent-violet-light').trim() || '#a855f7';
 
-      for (let i = 0; i < bufferLength; i++) {
-        const barHeight = (dataArray[i] / 255) * height * 0.9 + 3;
+      const vizMode = getVizStyle();
 
-        const grad = ctx.createLinearGradient(0, height, 0, 0);
-        grad.addColorStop(0, accentPrimary + '66');
-        grad.addColorStop(0.6, accentPrimary);
-        grad.addColorStop(1, accentSecondary || accentLight);
+      if (vizMode === 'mirror-wave') {
+        // MODE 2: Symmetrical Mirrored Bass Wave + Floating Sparks
+        const midY = height / 2;
+        const step = width / 38;
+        ctx.save();
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = accentPrimary;
 
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.roundRect(x, height - barHeight, Math.max(barWidth - 2, 2), barHeight, [2, 2, 0, 0]);
-        ctx.fill();
+        const grad = ctx.createLinearGradient(0, 0, width, 0);
+        grad.addColorStop(0, accentSecondary);
+        grad.addColorStop(0.5, accentPrimary);
+        grad.addColorStop(1, accentLight);
 
-        x += barWidth + 1;
+        for (let i = 0; i < 38; i++) {
+          const val = dataArray[Math.min(i, bufferLength - 1)] / 255;
+          const amp = Math.max(3, val * (height * 0.44));
+          const x = i * step + step * 0.2;
+          const bw = Math.max(2.5, step * 0.56);
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(x, midY - amp, bw, amp * 2, 99);
+          ctx.fill();
+        }
+
+        // Floating ambient particles
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy * (this.isPlaying ? 2.2 : 0.6);
+          if (p.y < 0) { p.y = 1; p.x = Math.random(); }
+          if (p.x < 0 || p.x > 1) p.vx *= -1;
+          ctx.globalAlpha = p.a * (this.isPlaying ? 0.85 : 0.35);
+          ctx.fillStyle = accentLight;
+          ctx.beginPath();
+          ctx.arc(p.x * width, p.y * height, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      } else if (vizMode === 'aurora-pulse') {
+        // MODE 3: 3D Harmonic Aurora Ribbons + Glow
+        const layers = [
+          { color: accentSecondary, ampScale: 0.36, freq: 0.022, speed: 1.1, alpha: 0.35 },
+          { color: accentPrimary, ampScale: 0.42, freq: 0.03, speed: 1.6, alpha: 0.55 },
+          { color: accentLight, ampScale: 0.28, freq: 0.042, speed: 2.2, alpha: 0.75 }
+        ];
+
+        let avgEnergy = 0;
+        for (let i = 0; i < Math.min(16, bufferLength); i++) avgEnergy += dataArray[i];
+        avgEnergy = (avgEnergy / Math.min(16, bufferLength)) / 255;
+
+        layers.forEach((layer, li) => {
+          ctx.save();
+          ctx.beginPath();
+          const baseY = height * 0.55;
+          ctx.moveTo(0, height);
+          for (let x = 0; x <= width; x += 6) {
+            const idx = Math.min(bufferLength - 1, Math.floor((x / width) * (bufferLength * 0.75)));
+            const localE = (dataArray[idx] / 255) * 0.65 + avgEnergy * 0.35;
+            const env = Math.sin((x / width) * Math.PI);
+            const y = baseY - Math.sin(x * layer.freq + t * layer.speed + li) * (height * layer.ampScale * localE * env + 4);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(width, height);
+          ctx.closePath();
+
+          const g = ctx.createLinearGradient(0, 0, 0, height);
+          g.addColorStop(0, layer.color);
+          g.addColorStop(1, 'transparent');
+          ctx.globalAlpha = layer.alpha;
+          ctx.fillStyle = g;
+          ctx.fill();
+
+          ctx.globalAlpha = Math.min(1, layer.alpha + 0.25);
+          ctx.strokeStyle = layer.color;
+          ctx.lineWidth = 1.6;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = layer.color;
+          ctx.stroke();
+          ctx.restore();
+        });
+      } else {
+        // MODE 1 (Default): Neon Studio Equalizer + Falling Peak-Hold Caps
+        const barCount = Math.min(40, bufferLength);
+        const totalSlot = width / barCount;
+        const bw = Math.max(3, totalSlot * 0.64);
+
+        for (let i = 0; i < barCount; i++) {
+          const val = dataArray[i] / 255;
+          const barHeight = Math.max(4, val * (height * 0.84));
+          const x = i * totalSlot + (totalSlot - bw) * 0.5;
+          const topY = height - barHeight;
+
+          if (barHeight > peaks[i]) {
+            peaks[i] = barHeight;
+          } else {
+            peaks[i] = Math.max(barHeight, peaks[i] - 0.85);
+          }
+
+          const grad = ctx.createLinearGradient(0, height, 0, 0);
+          grad.addColorStop(0, accentPrimary + '55');
+          grad.addColorStop(0.55, accentPrimary);
+          grad.addColorStop(1, accentLight);
+
+          ctx.save();
+          ctx.shadowBlur = this.isPlaying ? 10 : 3;
+          ctx.shadowColor = accentPrimary;
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(x, topY, bw, barHeight, [3, 3, 0, 0]);
+          ctx.fill();
+
+          // Floating Peak-Hold Cap
+          const capY = Math.max(2, height - peaks[i] - 4);
+          ctx.fillStyle = accentSecondary || '#ffffff';
+          ctx.fillRect(x, capY, bw, 2.5);
+          ctx.restore();
+        }
       }
     };
 

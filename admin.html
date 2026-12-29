@@ -1762,6 +1762,54 @@
                     </div>
                     <div class="theme-card-desc">Classic Obsidian Dark Studio look with Amber Gold accents.</div>
                   </button>
+                  <div class="theme-preview-card" style="display: none;"></div>
+                </div>
+
+                <h3 style="color: var(--admin-gold); font-size: 1.15rem; margin: 26px 0 6px;">Audio Player Spectrum Style</h3>
+                <p style="color: var(--admin-text-muted); font-size: 0.84rem; margin: 0 0 12px;">Choose the live graphic visualizer style for your Music Player.</p>
+                <input type="hidden" id="set-visualizer" value="bars-pro">
+
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;" id="viz-cards-grid">
+                  <button type="button" class="theme-preview-card viz-preview-card" data-viz-value="bars-pro" style="padding: 10px; gap: 8px;">
+                    <div style="height: 44px; border-radius: 8px; background: #0f172a; display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding: 8px;">
+                      <span style="width: 4px; height: 14px; background: #ea522b; border-radius: 2px;"></span>
+                      <span style="width: 4px; height: 24px; background: #f59e0b; border-radius: 2px;"></span>
+                      <span style="width: 4px; height: 18px; background: #ea522b; border-radius: 2px;"></span>
+                      <span style="width: 4px; height: 28px; background: #fbbf24; border-radius: 2px;"></span>
+                      <span style="width: 4px; height: 16px; background: #ea522b; border-radius: 2px;"></span>
+                    </div>
+                    <div class="theme-card-meta">
+                      <span class="theme-card-title" style="font-size: 0.78rem;">Peak Bars</span>
+                      <span class="theme-status-pill viz-status-pill" style="font-size: 0.65rem; padding: 2px 6px;">Apply</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="theme-preview-card viz-preview-card" data-viz-value="mirror-wave" style="padding: 10px; gap: 8px;">
+                    <div style="height: 44px; border-radius: 8px; background: #0f172a; display: flex; align-items: center; justify-content: center; gap: 3px; padding: 8px;">
+                      <span style="width: 4px; height: 12px; background: #a855f7; border-radius: 99px;"></span>
+                      <span style="width: 4px; height: 26px; background: #ea522b; border-radius: 99px;"></span>
+                      <span style="width: 4px; height: 32px; background: #fbbf24; border-radius: 99px;"></span>
+                      <span style="width: 4px; height: 22px; background: #ea522b; border-radius: 99px;"></span>
+                      <span style="width: 4px; height: 14px; background: #a855f7; border-radius: 99px;"></span>
+                    </div>
+                    <div class="theme-card-meta">
+                      <span class="theme-card-title" style="font-size: 0.78rem;">Mirror Wave</span>
+                      <span class="theme-status-pill viz-status-pill" style="font-size: 0.65rem; padding: 2px 6px;">Apply</span>
+                    </div>
+                  </button>
+
+                  <button type="button" class="theme-preview-card viz-preview-card" data-viz-value="aurora-pulse" style="padding: 10px; gap: 8px;">
+                    <div style="height: 44px; border-radius: 8px; background: linear-gradient(135deg, #1e1b4b, #3b1c18); display: flex; align-items: flex-end; overflow: hidden; position: relative;">
+                      <svg viewBox="0 0 100 40" width="100%" height="100%" preserveAspectRatio="none">
+                        <path d="M0 32 Q 25 8, 50 22 T 100 16 L 100 40 L 0 40 Z" fill="rgba(234,82,43,0.6)"/>
+                        <path d="M0 28 Q 30 16, 60 10 T 100 26 L 100 40 L 0 40 Z" fill="rgba(251,191,36,0.5)"/>
+                      </svg>
+                    </div>
+                    <div class="theme-card-meta">
+                      <span class="theme-card-title" style="font-size: 0.78rem;">Aurora 3D</span>
+                      <span class="theme-status-pill viz-status-pill" style="font-size: 0.65rem; padding: 2px 6px;">Apply</span>
+                    </div>
+                  </button>
                 </div>
               </div>
 
@@ -2196,7 +2244,7 @@
   <script src="js/cloudinary-upload.js?v=20261229c"></script>
   <script src="js/firebase-upload.js?v=20261122c"></script>
   <script src="js/firebase-db.js?v=20261122c"></script>
-  <script src="js/cms-store.js?v=20261224a"></script>
-  <script src="js/admin.js?v=20261229d"></script>
+  <script src="js/cms-store.js?v=20261229e"></script>
+  <script src="js/admin.js?v=20261229e"></script>
 </body>
 </html>
