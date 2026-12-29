@@ -27,6 +27,67 @@ window.uploadToCloudinary = function(file, resourceType = 'auto', folder = 'prab
   }
 
   const endpoint = `https://api.cloudinary.com/v1_1/${cloudName}/${resourceType}/upload`;
+
+  // Use 10 MB chunked upload for large WAV/audio files (> 20 MB) to prevent 99% network timeouts
+  const CHUNK_SIZE = 10 * 1024 * 1024;
+  if (file.size > 20 * 1024 * 1024 && file.size <= 100 * 1024 * 1024) {
+    return (async () => {
+      const uniqueUploadId = 'uq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      const totalBytes = file.size;
+      let start = 0;
+
+      while (start < totalBytes) {
+        const end = Math.min(start + CHUNK_SIZE, totalBytes);
+        const chunk = file.slice(start, end);
+        const formData = new FormData();
+        formData.append('file', chunk);
+        formData.append('upload_preset', uploadPreset);
+        if (folder) formData.append('folder', folder);
+
+        const res = await new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open('POST', endpoint, true);
+          xhr.setRequestHeader('X-Unique-Upload-Id', uniqueUploadId);
+          xhr.setRequestHeader('Content-Range', `bytes ${start}-${end - 1}/${totalBytes}`);
+
+          xhr.upload.addEventListener('progress', (e) => {
+            if (e.lengthComputable) {
+              const overallPct = Math.round(((start + e.loaded) / totalBytes) * 100);
+              onProgress(Math.min(overallPct, 99));
+            }
+          });
+
+          xhr.addEventListener('load', () => {
+            try {
+              const parsed = JSON.parse(xhr.responseText);
+              if (xhr.status >= 200 && xhr.status < 300) {
+                resolve(parsed);
+              } else {
+                const msg = (parsed.error && parsed.error.message) ? parsed.error.message : `Chunk failed (HTTP ${xhr.status})`;
+                reject(new Error(msg));
+              }
+            } catch (err) {
+              reject(new Error(`Invalid chunk response (HTTP ${xhr.status})`));
+            }
+          });
+
+          xhr.addEventListener('error', () => {
+            reject(new Error('Network error during chunked upload to Cloudinary.'));
+          });
+
+          xhr.send(formData);
+        });
+
+        if (end >= totalBytes && res && res.secure_url) {
+          onProgress(100);
+          return res.secure_url;
+        }
+        start = end;
+      }
+      throw new Error('Chunked upload completed without URL.');
+    })();
+  }
+
   const formData = new FormData();
   formData.append('file', file);
   formData.append('upload_preset', uploadPreset);
