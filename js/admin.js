@@ -580,13 +580,13 @@ document.addEventListener('DOMContentLoaded', () => {
             </select>
           </td>
           <td>
-            <div style="display: flex; gap: 8px;">
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: nowrap;">
               ${cleanPhone ? `
-                <a href="https://wa.me/${cleanPhone}?text=${waText}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="padding: 6px 10px; font-size: 0.75rem;" title="Message Client on WhatsApp">
-                  💬 WhatsApp
+                <a href="https://wa.me/${cleanPhone}?text=${waText}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="height: 32px; padding: 0 12px; border-radius: 8px; font-size: 0.76rem; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;" title="Message Client on WhatsApp">
+                  <span>💬</span><span>WhatsApp</span>
                 </a>
               ` : ''}
-              <button onclick="deleteBooking('${b.id}')" class="btn btn-secondary btn-sm" style="padding: 6px 8px; color: #ef4444;" title="Delete Booking">
+              <button onclick="deleteBooking('${b.id}')" class="btn btn-secondary btn-sm" style="width: 32px; height: 32px; padding: 0; border-radius: 8px; color: #ef4444; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;" title="Delete Booking">
                 ✕
               </button>
             </div>
