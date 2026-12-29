@@ -60,7 +60,12 @@ window.uploadToCloudinary = function(file, resourceType = 'auto', folder = 'prab
     });
 
     xhr.addEventListener('error', () => {
-      reject(new Error('Network error while uploading to Cloudinary.'));
+      const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+      if (file.size > 100 * 1024 * 1024) {
+        reject(new Error(`File is ${sizeMb} MB, which exceeds Cloudinary's 100 MB free limit. Please convert WAV to MP3 (320kbps).`));
+      } else {
+        reject(new Error(`Network error while uploading (${sizeMb} MB) to Cloudinary.`));
+      }
     });
 
     xhr.send(formData);
@@ -71,7 +76,7 @@ window.uploadToCloudinary = function(file, resourceType = 'auto', folder = 'prab
  * Upload audio file (MP3, WAV, OGG) to Cloudinary
  */
 window.uploadAudioToCloud = function(file, trackId, onProgress = () => {}) {
-  return window.uploadToCloudinary(file, 'video', 'prabhat_studio/tracks', onProgress);
+  return window.uploadToCloudinary(file, 'auto', 'prabhat_studio/tracks', onProgress);
 };
 
 /**

@@ -797,15 +797,31 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(`Uploading audio for track (${file.name})...`);
 
     try {
-      const uploadAudio = window.CLOUDINARY_READY && window.uploadAudioToCloud
-        ? window.uploadAudioToCloud
-        : window.uploadAudioToFirebase;
-      const audioUrl = await uploadAudio(file, trackId, (pct) => {
-        if (btn) btn.textContent = `⏳ ${pct}%`;
-      });
+      let audioUrl = '';
+      if (window.CLOUDINARY_READY && window.uploadAudioToCloud) {
+        try {
+          audioUrl = await window.uploadAudioToCloud(file, trackId, (pct) => {
+            if (btn) btn.textContent = `⏳ ${pct}%`;
+          });
+        } catch (cloudErr) {
+          console.warn('Cloudinary audio upload failed, trying fallback:', cloudErr);
+          if (window.FIREBASE_READY && window.uploadAudioToFirebase) {
+            showToast('Retrying upload via backup Cloud Storage...');
+            audioUrl = await window.uploadAudioToFirebase(file, trackId, (pct) => {
+              if (btn) btn.textContent = `⏳ ${pct}%`;
+            });
+          } else {
+            throw cloudErr;
+          }
+        }
+      } else if (window.uploadAudioToFirebase) {
+        audioUrl = await window.uploadAudioToFirebase(file, trackId, (pct) => {
+          if (btn) btn.textContent = `⏳ ${pct}%`;
+        });
+      }
       store.updateTrack(trackId, { audioUrl });
       renderTracks();
-      showToast('🎵 Audio replaced successfully on Cloudinary! Test in player.');
+      showToast('🎵 Audio replaced successfully! Test in player.');
     } catch (err) {
       console.error(err);
       alert('Upload failed: ' + err.message);
@@ -954,10 +970,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
       try {
         if (window.CLOUDINARY_READY && window.uploadAudioToCloud) {
-          audioUrl = await window.uploadAudioToCloud(audioFile, trackId, (pct) => {
-            if (progressBar) progressBar.style.width = pct + '%';
-            if (progressPct) progressPct.textContent = pct + '%';
-          });
+          try {
+            audioUrl = await window.uploadAudioToCloud(audioFile, trackId, (pct) => {
+              if (progressBar) progressBar.style.width = pct + '%';
+              if (progressPct) progressPct.textContent = pct + '%';
+            });
+          } catch (cloudErr) {
+            console.warn('Cloudinary audio upload failed, trying fallback:', cloudErr);
+            if (window.FIREBASE_READY && window.uploadAudioToFirebase) {
+              audioUrl = await window.uploadAudioToFirebase(audioFile, trackId, (pct) => {
+                if (progressBar) progressBar.style.width = pct + '%';
+                if (progressPct) progressPct.textContent = pct + '%';
+              });
+            } else {
+              throw cloudErr;
+            }
+          }
         } else if (window.FIREBASE_READY && window.uploadAudioToFirebase) {
           audioUrl = await window.uploadAudioToFirebase(audioFile, trackId, (pct) => {
             if (progressBar) progressBar.style.width = pct + '%';
