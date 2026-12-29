@@ -799,7 +799,7 @@ img {
   line-height: 1.75;
 }
 
-/* Multi-Talent Showcase Cards (2x2 Horizontal Editorial Bento on Desktop) */
+/* Multi-Talent Showcase Cards (Uniform 2x2 Rectangular Bento Cards on Desktop) */
 .talents-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -809,12 +809,12 @@ img {
 .talent-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: 16px;
   overflow: hidden;
   transition: all var(--transition-smooth);
   display: grid;
-  grid-template-columns: 210px 1fr;
-  min-height: 215px;
+  grid-template-columns: 220px 1fr;
+  height: 225px;
 }
 
 .talent-card:hover {
@@ -824,8 +824,8 @@ img {
 }
 
 .talent-img-box {
-  height: 100%;
-  min-height: 215px;
+  width: 220px;
+  height: 225px;
   overflow: hidden;
   position: relative;
 }
@@ -842,12 +842,12 @@ img {
   .talent-card {
     display: flex;
     flex-direction: column;
-    min-height: 0;
+    height: auto;
   }
 
   .talent-img-box {
+    width: 100%;
     height: 190px;
-    min-height: 0;
   }
 }
 
@@ -871,28 +871,29 @@ img {
 }
 
 .talent-info {
-  padding: 24px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  min-width: 0;
 }
 
 .talent-title {
-  font-size: 1.35rem;
-  margin-bottom: 10px;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
 }
 
 .talent-desc {
-  font-size: 0.94rem;
+  font-size: 0.87rem;
   color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 20px;
+  line-height: 1.5;
+  margin-bottom: 12px;
 }
 
 .talent-meta-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-top: auto;
 }
 
@@ -900,9 +901,10 @@ img {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 3px 10px;
-  font-size: 0.78rem;
+  padding: 3px 8px;
+  font-size: 0.71rem;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 /* ==========================================================================
