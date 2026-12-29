@@ -1191,6 +1191,29 @@
 
       .admin-topbar {
         padding: 0 14px;
+        gap: 10px;
+      }
+
+      .topbar-left {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .topbar-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 0.9rem;
+      }
+
+      #current-tab-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .admin-content-area {
@@ -1201,6 +1224,10 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
         margin-bottom: 20px;
+      }
+
+      .kpi-card:last-child {
+        grid-column: span 2;
       }
 
       .kpi-card {
@@ -1228,15 +1255,70 @@
 
       .items-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        gap: 14px;
       }
 
       .item-card-body {
-        padding: 12px;
+        padding: 14px;
       }
 
       .item-card-footer {
-        padding: 10px 12px;
+        padding: 10px 14px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-breadcrumb > span:first-child {
+        display: none;
+      }
+
+      .topbar-profile-name {
+        display: none;
+      }
+
+      .topbar-profile-btn {
+        padding: 4px 8px 4px 4px;
+        gap: 5px;
+      }
+
+      .panel-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .panel-header .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .filters-bar {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .filters-bar .filter-input,
+      .filters-bar .filter-select {
+        width: 100%;
+      }
+
+      .items-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .settings-panel-card {
+        padding: 18px 14px;
+      }
+
+      .modal-box {
+        padding: 20px 16px !important;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+
+      #modal-about-app [style*="grid-template-columns: repeat(4"] {
+        grid-template-columns: repeat(2, 1fr) !important;
       }
     }
   </style>
