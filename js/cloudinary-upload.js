@@ -28,6 +28,12 @@ window.uploadToCloudinary = function(file, resourceType = 'auto', folder = 'prab
 
   const endpoint = `https://api.cloudinary.com/v1_1/${cloudName}/${resourceType}/upload`;
 
+  // Immediately reject > 100 MB so admin.js routes straight to Firebase Storage without wasting bandwidth
+  if (file.size > 100 * 1024 * 1024) {
+    const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+    return Promise.reject(new Error(`File is ${sizeMb} MB (exceeds Cloudinary 100 MB free limit).`));
+  }
+
   // Use 10 MB chunked upload for large WAV/audio files (> 20 MB) to prevent 99% network timeouts
   const CHUNK_SIZE = 10 * 1024 * 1024;
   if (file.size > 20 * 1024 * 1024 && file.size <= 100 * 1024 * 1024) {
